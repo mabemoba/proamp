@@ -51,9 +51,3 @@ const leer = k => { try { return localStorage.getItem(k); } catch (e) { return n
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 R.dataset.theme = q.get('t') || leer('proamp-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.querySelector('.tema').addEventListener('click', () => { R.dataset.theme = R.dataset.theme === 'dark' ? 'light' : 'dark'; guardar('proamp-tema', R.dataset.theme); });
-const PALS = [['cobre', 'Cobre', '#A34A2B'], ['ambar', 'Ámbar', '#F5A400'], ['cobalto', 'Cobalto', '#2F55E8'], ['bermellon', 'Bermellón', '#E2431F'], ['lima', 'Lima', '#9ACD0E']];
-const box = document.getElementById('pals');
-box.innerHTML = PALS.map(([id, nom, c]) => `<button type="button" data-p="${id}"><i style="background:${c}"></i>${nom}</button>`).join('');
-function pal(id) { R.dataset.pal = id; box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === id)); guardar('proamp-paleta', id); }
-box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pal(b.dataset.p); });
-pal(q.get('pal') || leer('proamp-paleta') || 'cobre');

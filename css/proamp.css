@@ -10,6 +10,7 @@
   --sf-a: #FFFFFF; --sf-b: #F7F7F7; --edge: rgba(0,0,0,.07); --hl: rgba(255,255,255,1);
   --well: #E7E7E7; --well-in: rgba(0,0,0,.09); --depth: rgba(0,0,0,.14); --drop: rgba(0,0,0,.16);
   --ok: #138A43; --bad: #D63B3B;
+  --acc: #A34A2B; --acc-ink: #8B3A2F; --on-acc: #FFFFFF; --acc-soft: #F4E4DC; /* cobre de la daga */
   --h: "Poppins", system-ui, sans-serif; --f: "Inter", system-ui, sans-serif; --m: "JetBrains Mono", ui-monospace, monospace;
   --w: 1280px; --g: clamp(16px, 3.4vw, 48px);
 }
@@ -18,19 +19,8 @@
   --sf-a: #181818; --sf-b: #0F0F0F; --edge: rgba(255,255,255,.08); --hl: rgba(255,255,255,.09);
   --well: #050505; --well-in: rgba(0,0,0,.9); --depth: rgba(0,0,0,.9); --drop: rgba(0,0,0,.9);
   --ok: #45D483; --bad: #FF6B6B;
+  --acc: #D98C5F; --acc-ink: #E6A57E; --on-acc: #111111; --acc-soft: #24150E;
 }
-/* ---------- paletas: solo cambia el acento ---------- */
-[data-pal="cobre"]     { --acc: #A34A2B; --acc-ink: #8B3A2F; --on-acc: #FFFFFF; --acc-soft: #F4E4DC; }
-[data-pal="ambar"]     { --acc: #F5A400; --acc-ink: #8A5300; --on-acc: #111111; --acc-soft: #FFF0CF; }
-[data-pal="cobalto"]   { --acc: #2F55E8; --acc-ink: #2443C8; --on-acc: #FFFFFF; --acc-soft: #E3E9FF; }
-[data-pal="bermellon"] { --acc: #E2431F; --acc-ink: #B8321A; --on-acc: #FFFFFF; --acc-soft: #FCE3DC; }
-[data-pal="lima"]      { --acc: #9ACD0E; --acc-ink: #4C6F00; --on-acc: #111111; --acc-soft: #EDF7CF; }
-[data-theme="dark"][data-pal="cobre"]     { --acc: #D98C5F; --acc-ink: #E6A57E; --on-acc: #111111; --acc-soft: #24150E; }
-[data-theme="dark"][data-pal="ambar"]     { --acc: #FFB020; --acc-ink: #FFC24A; --on-acc: #111111; --acc-soft: #241B08; }
-[data-theme="dark"][data-pal="cobalto"]   { --acc: #5B7BFF; --acc-ink: #93A6FF; --on-acc: #FFFFFF; --acc-soft: #0F1633; }
-[data-theme="dark"][data-pal="bermellon"] { --acc: #FF5A36; --acc-ink: #FF8768; --on-acc: #111111; --acc-soft: #2A100A; }
-[data-theme="dark"][data-pal="lima"]      { --acc: #C6F432; --acc-ink: #D4F76A; --on-acc: #111111; --acc-soft: #182005; }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--f); -webkit-font-smoothing: antialiased; }
 body { min-height: 100vh; background-image: radial-gradient(var(--dot) 1px, transparent 1.3px); background-size: 22px 22px; }
@@ -144,14 +134,6 @@ main { padding: 34px 0 96px; }
 .fallo .n { font: 700 15px/1 var(--h); color: var(--bad); width: 34px; font-variant-numeric: tabular-nums; }
 .fallo .key { margin-left: auto; height: 36px; font-size: 13.5px; padding: 0 12px; }
 
-/* selector de paletas (solo en el boceto) */
-.pal { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 30; padding: 6px 6px 6px 16px; display: flex; align-items: center; gap: 10px; border-radius: 16px; }
-.pal p { font: 600 13px/1 var(--h); white-space: nowrap; }
-.pal .sw5 { display: flex; gap: 4px; }
-.pal button { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; font: 500 13.5px/1 var(--f); }
-.pal button i { width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.3); }
-.pal button[aria-pressed="true"] { background: var(--well); box-shadow: inset 0 1px 3px var(--well-in); font-weight: 600; }
-.pal small { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .card, .key, .sw::after { transition: none; } }
 @media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ex-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -173,6 +155,4 @@ main { padding: 34px 0 96px; }
   .card .sub { font-size: 13.5px; }
   .two { grid-template-columns: 1fr; }
   .pan { padding: 18px; }
-  .pal { left: 12px; right: 12px; transform: none; bottom: 88px; padding: 6px; }
-  .pal .sw5 { grid-template-columns: repeat(5, 1fr); } .pal button { flex-direction: column; font-size: 11px; padding: 6px 2px; gap: 5px; } .pal small, .pal p { display: none; }
 }
