@@ -8,18 +8,17 @@
 <meta name="description" content="Guía de Programación (Java) de 1.º de DAM: teoría desde cero, ejercicios y exámenes de práctica.">
 <title>ProAMP · Programación de 1.º DAM</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/proamp.css?v=3">
+<link rel="preload" href="fuentes/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/proamp.css?v=6">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo key" href="#/" aria-label="ProAMP, inicio">
-      <!-- la daga de forja de AMPForge: hoja y gema en el acento, metal en el color del texto -->
+    <a class="logo" href="#/" aria-label="ProAMP, inicio">
       <svg class="daga" width="13" height="38" viewBox="16 26 68 194" aria-hidden="true">
         <g transform="rotate(180 50 110)">
           <path class="chispa" d="M44 104 C40 84 50 66 47 44 C46 34 42 22 34 6 C41 13 45 19 47 25 C48 17 48 12 48 7 C54 20 56 32 56 46 C57 66 61 86 57 104 Z"/>
-          <path d="M51 100 V78 L48 72 V50" fill="none" stroke="var(--sf-a)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M51 100 V78 L48 72 V50" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/>
           <g fill="currentColor">
             <path d="M40 108 C33 103 28 97 25 90 C31 95 36 98 42 101 Z M60 108 C67 103 72 97 75 90 C69 95 64 98 58 101 Z"/>
             <path d="M33 122 L27 118 L28 126 Z M67 122 L73 118 L72 126 Z"/>
@@ -30,91 +29,102 @@
           <path class="chispa" d="M50 112 L55 122 L50 133 L45 122 Z"/>
         </g>
       </svg>
-      <span class="marca" aria-hidden="true">Pr<svg class="o" viewBox="0 0 14 14" width="0.72em" height="0.72em"><circle cx="7" cy="7.6" r="4.05" fill="none" stroke="currentColor" stroke-width="1.45"/><path class="chispa" d="M5.60 3.06 L7.00 1.00 L8.40 3.06 Z M9.22 3.40 L11.67 2.93 L11.20 5.38 Z M11.54 6.20 L13.60 7.60 L11.54 9.00 Z M11.20 9.82 L11.67 12.27 L9.22 11.80 Z M8.40 12.14 L7.00 14.20 L5.60 12.14 Z M4.78 11.80 L2.33 12.27 L2.80 9.82 Z M2.46 9.00 L0.40 7.60 L2.46 6.20 Z M2.80 5.38 L2.33 2.93 L4.78 3.40 Z"/></svg><b>AMP</b></span>
+      <span class="marca" aria-hidden="true">Pro<b>AMP</b></span>
     </a>
-    <nav class="nav" aria-label="Principal">
-      <a class="key" href="#/temario" data-v="temario">Temario</a>
-      <a class="key" href="#/examen" data-v="examen">Practica examen</a>
-    </nav>
-    <button class="key ico tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
-      <svg class="luna" width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <svg class="sol" width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <a class="nav-l" href="#/temario" data-v="temario">Temario</a>
+    <span class="top-sp"></span>
+    <button class="circ tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+      <svg class="luna" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg class="sol" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+    <a class="pill negro" href="#/examen" data-v="examen"><span class="largo">Practica examen</span><span class="corto">Examen</span></a>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- INICIO: solo las tarjetas -->
+  <!-- INICIO: niveles que se abren de uno en uno (unidades, apartados, apartado) -->
   <section class="v" id="v-inicio" aria-labelledby="h-inicio">
-    <div class="tit"><h1 id="h-inicio">Programación</h1><p>1.º DAM · del primer día de clase a la UT3</p></div>
-    <div class="cards" id="c-inicio"></div>
+    <div class="cab-c">
+      <a class="pill linea volver" id="volver" href="#/" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unidades</span></a>
+      <p class="lab" id="esc-lab">Programación · 1.º DAM</p>
+      <h1 id="h-inicio">Elige por dónde empezar</h1>
+      <p class="sub" id="esc-sub" hidden></p>
+    </div>
+    <div class="esc" id="esc"></div>
   </section>
 
-  <!-- TEMARIO: las mismas tarjetas, por unidades -->
+  <!-- TEMARIO -->
   <section class="v" id="v-temario" aria-labelledby="h-temario">
-    <div class="tit"><h1 id="h-temario">Temario</h1><p>Cada apartado se estudia desde cero, con la explicación a cinco niveles, ejemplos que se ejecutan y ejercicios.</p></div>
-    <div id="c-temario"></div>
+    <div class="cab-s"><div><p class="lab">Temario</p><h1 id="h-temario">Los apartados del curso</h1><p class="sub">Del primer día de clase a lo que damos ahora. Cada apartado se estudia desde cero, con la explicación a cinco niveles, ejemplos y ejercicios.</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Unidades" id="tabs"></div>
+    <div class="lista" id="c-temario"></div>
   </section>
 
   <!-- PRACTICA EXAMEN -->
   <section class="v" id="v-examen" aria-labelledby="h-examen">
-    <div class="tit"><h1 id="h-examen">Practica examen</h1><p>Simulacros nuevos cada vez y los exámenes que ya se hicieron en clase, resueltos.</p></div>
+    <div class="cab-s"><div><p class="lab">Practica examen</p><h1 id="h-examen">Prepárate para el próximo examen</h1><p class="sub">Simulacros nuevos cada vez y los exámenes que ya se hicieron en clase, resueltos.</p></div></div>
     <div class="ex-grid">
-      <div class="raised pan">
+      <div class="caja pan">
         <h2>Simulacro nuevo</h2>
         <p class="d">Preguntas al azar de lo que elijas, de dificultad variada.</p>
         <p class="fl">Dónde lo haces</p>
-        <div class="well seg" role="group" aria-label="Dónde lo haces"><button class="on" type="button">En el ordenador</button><button type="button">En papel</button></div>
+        <div class="seg" role="group" aria-label="Dónde lo haces"><button class="on" type="button">En el ordenador</button><button type="button">En papel</button></div>
         <p class="fl">Unidades</p>
-        <div class="chips"><button class="key" type="button">UT1 <small>38</small></button><button class="key sel" type="button">UT2 <small>104</small></button><button class="key sel" type="button">UT3 <small>71</small></button></div>
+        <div class="chips"><button class="chip" type="button">UT1<small>38</small></button><button class="chip sel" type="button">UT2<small>104</small></button><button class="chip sel" type="button">UT3<small>71</small></button></div>
         <p class="fl">Temas</p>
-        <div class="chips"><button class="key sel" type="button">Bucles</button><button class="key sel" type="button">Funciones</button><button class="key" type="button">Texto</button><button class="key sel" type="button">Arrays</button><button class="key sel" type="button">Matrices</button></div>
-        <div class="two">
-          <div><p class="fl">Preguntas</p><div class="well step"><button class="key" type="button" aria-label="Una menos">−</button><b>4</b><button class="key" type="button" aria-label="Una más">+</button></div></div>
-          <div><p class="fl">Tiempo</p><div class="well sel-t"><span>1 hora</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+        <div class="chips"><button class="chip sel" type="button">Bucles</button><button class="chip sel" type="button">Funciones</button><button class="chip" type="button">Texto</button><button class="chip sel" type="button">Arrays</button><button class="chip sel" type="button">Matrices</button></div>
+        <div class="dos">
+          <div><p class="fl">Preguntas</p><div class="paso-n"><button class="circ" type="button" aria-label="Una menos">−</button><b>4</b><button class="circ" type="button" aria-label="Una más">+</button></div></div>
+          <div><p class="fl">Tiempo</p><div class="selt"><span>1 hora</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div></div>
         </div>
         <p class="fl">Opciones</p>
         <div class="opts">
-          <div class="opt"><span class="sw well"></span>Ver todas las pruebas durante el examen</div>
+          <div class="opt"><span class="sw"></span>Ver todas las pruebas durante el examen</div>
           <div class="opt"><span class="sw on"></span>Autocompletado como en NetBeans (sout, psvm, fori)</div>
           <div class="opt"><span class="sw on"></span>Empezar con la clase, el main y el Scanner escritos</div>
         </div>
         <p class="fl">Cómo se corrige cada pregunta</p>
         <div class="rub" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="rubl"><span><b>6</b> funciona con las pruebas</span><span><b>3</b> cumple el enunciado</span><span><b>1</b> compila y está limpio</span></div>
-        <a class="key acc go" href="#/examen">Empezar examen</a>
+        <a class="pill negro go" href="#/examen">Empezar examen <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
       <div class="col">
-        <article class="raised exam">
-          <div class="hd"><div><h3>Tercer examen · UT2 y UT3</h3><p class="meta">Examen de clase · 5 ejercicios · 10 puntos</p></div><span class="badge">Resuelto</span></div>
-          <ol class="well">
-            <li>Teorema de la programación estructurada y el GOTO<span>1 pt</span></li>
-            <li>pintarValores: matriz cuadrada con diagonal<span>2 pt</span></li>
-            <li>Array aleatorio ordenado con burbuja: mayor, menor, media y moda<span>2 pt</span></li>
-            <li>Cifrado, descifrado, repeticiones y mayúsculas en los extremos<span>3 pt</span></li>
-            <li>Qué hace la burbuja con hayCambio<span>2 pt</span></li>
-          </ol>
-          <div class="acts"><a class="key acc" href="#/examen">Hacerlo con tiempo</a><a class="key" href="#/examen">Ver resuelto</a></div>
-        </article>
-        <article class="raised exam">
-          <div class="hd"><div><h3>Examen de la UT2</h3><p class="meta">Examen de clase · condicionales, bucles, funciones, texto y arrays</p></div><span class="badge">Resuelto</span></div>
-          <div class="acts"><a class="key acc" href="#/examen">Hacerlo con tiempo</a><a class="key" href="#/examen">Ver resuelto</a></div>
-        </article>
-        <article class="raised exam">
-          <div class="hd"><div><h3>Tus fallos</h3><p class="meta">Lo que te salió por debajo de 5 vuelve hasta que lo apruebes</p></div></div>
-          <div class="well" style="margin-top:14px;padding:4px 12px">
-            <div class="fallo"><span class="n">3,5</span>Matriz traspuesta<a class="key" href="#/examen">Repetir</a></div>
-            <div class="fallo"><span class="n">4</span>Burbuja de mayor a menor<a class="key" href="#/examen">Repetir</a></div>
-            <div class="fallo"><span class="n">2</span>Contar vocales con un array<a class="key" href="#/examen">Repetir</a></div>
+        <article class="caja comp">
+          <div class="img osc"><b>Examen 3</b><span>UT2 y UT3</span></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="tag melo">Examen de clase</span><span>10 puntos</span></div>
+            <h3>Tercer examen</h3>
+            <ol>
+              <li>Teorema de la programación estructurada y el GOTO<span>1 pt</span></li>
+              <li>pintarValores: matriz cuadrada con diagonal<span>2 pt</span></li>
+              <li>Array aleatorio con burbuja: mayor, menor, media y moda<span>2 pt</span></li>
+              <li>Cifrado, descifrado, repeticiones y mayúsculas<span>3 pt</span></li>
+              <li>Qué hace la burbuja con hayCambio<span>2 pt</span></li>
+            </ol>
+            <div class="pie"><span>Resuelto</span><a class="pill negro" href="#/examen">Hacerlo con tiempo</a></div>
           </div>
+        </article>
+        <article class="caja comp">
+          <div class="img osc"><b>Examen 2</b><span>UT2</span></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="tag melo">Examen de clase</span><span>10 puntos</span></div>
+            <h3>Examen de la UT2</h3>
+            <p>Condicionales, bucles, funciones, texto y arrays, sin clases ni objetos.</p>
+            <div class="pie"><span>Resuelto</span><a class="pill negro" href="#/examen">Hacerlo con tiempo</a></div>
+          </div>
+        </article>
+        <article class="caja fallos">
+          <h3>Tus fallos</h3>
+          <p>Lo que te salió por debajo de 5 vuelve hasta que lo apruebes.</p>
+          <div class="fallo"><span class="n">3,5</span>Matriz traspuesta<a class="pill linea" href="#/examen">Repetir</a></div>
+          <div class="fallo"><span class="n">4</span>Burbuja de mayor a menor<a class="pill linea" href="#/examen">Repetir</a></div>
+          <div class="fallo"><span class="n">2</span>Contar vocales con un array<a class="pill linea" href="#/examen">Repetir</a></div>
         </article>
       </div>
     </div>
   </section>
 </main>
-
-
-<script src="js/proamp.js?v=3"></script>
+<script src="js/proamp.js?v=6"></script>
 </body>
 </html>

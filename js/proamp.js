@@ -30,22 +30,141 @@ const TEMAS = [
   { ut: 3, d: 'matriz', t: 'Matrices', s: 'Arrays bidimensionales, filas, columnas y diagonales, y cómo pasarlos a métodos.', p: 10, cur: 1 },
 ];
 const UTS = { 1: 'Elementos de un programa', 2: 'Control de flujo y funciones', 3: 'Métodos y arrays' };
-const card = x => `<a class="raised card${x.cur ? ' cur' : ''}" href="#/temario"><span class="well"><span class="tag${x.cur ? ' now' : ''}">UT${x.ut}${x.cur ? ' · ahora' : ''}</span>${D[x.d]}</span><span class="txt"><h3>${x.t}</h3><span class="sub">${x.s}</span><span class="pie"><span class="bar"><i style="width:${x.p}%"></i></span>${x.p} %</span></span></a>`;
-document.getElementById('c-inicio').innerHTML = TEMAS.map(card).join('');
-document.getElementById('c-temario').innerHTML = [1, 2, 3].map(u => `<div class="blk"><h2><span class="ut">UT${u}</span>${UTS[u]}</h2><div class="cards">${TEMAS.filter(x => x.ut === u).map(card).join('')}</div></div>`).join('');
+const ID = { algo: 'antes', hola: 'primer-programa', vars: 'variables', ops: 'operadores', scan: 'teclado', cond: 'condicionales', loop: 'bucles', anid: 'bucles-anidados', texto: 'texto', func: 'funciones', array: 'arrays', matriz: 'matrices' };
+const FL = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* vistas por la dirección (#/, #/temario, #/examen) */
+/* ---------- temario: pestañas por unidad y tarjetas horizontales ---------- */
+const card = x => `<a class="caja comp" href="#/ut${x.ut}/${ID[x.d]}"><span class="img">${D[x.d]}</span><span class="cuerpo"><span class="fila"><span class="tag">Unidad ${x.ut}</span></span><h3>${x.t}</h3><p>${x.s}</p><span class="pie"><span class="bar"><i style="width:${x.p}%"></i></span>${x.p} %</span></span></a>`;
+const TABS = [['', 'Todas'], ['ut1', 'Unidad 1'], ['ut2', 'Unidad 2'], ['ut3', 'Unidad 3']];
+function temario(filtro) {
+  document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === filtro}">${n}</button>`).join('');
+  document.getElementById('c-temario').innerHTML = TEMAS.filter(x => !filtro || 'ut' + x.ut === filtro).map(card).join('');
+}
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = '#/temario' + (b.dataset.k ? '/' + b.dataset.k : ''); });
+
+/* ---------- inicio: niveles que se abren de uno en uno (unidades, apartados, apartado) ---------- */
+const DU = { 1: 'algo', 2: 'cond', 3: 'array' };
+const ESC = document.getElementById('esc'), escL = document.getElementById('esc-lab'), escH = document.getElementById('h-inicio'), escP = document.getElementById('esc-sub'), volver = document.getElementById('volver');
+const visto = { u: 0, t: {} };
+let repinta = null;
+addEventListener('resize', () => repinta && repinta());
+const CH = d => `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const caraUnidad = u => `<span class="img">${D[DU[u]]}</span><span class="txt"><span class="tag">Unidad ${u}</span><h2>${UTS[u]}</h2><span class="pie"><span>${TEMAS.filter(x => x.ut === u).length} apartados</span><a class="pill negro entrar" href="#/ut${u}">Entrar ${FL}</a></span></span>`;
+const caraTema = x => `<span class="img">${D[x.d]}</span><span class="txt"><span class="tag">Unidad ${x.ut}</span><h2>${x.t}</h2><p>${x.s}</p><span class="pie"><a class="pill negro entrar" href="#/ut${x.ut}/${ID[x.d]}">Empezar ${FL}</a></span></span>`;
+const IC = p => `<svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const PASOS = [
+  ['Teoría a cinco niveles', 'Del nivel niño al de experto: eliges tú.', IC('<path d="M4 18v-3M8 18v-6M12 18V9M16 18V6M20 18V3"/>')],
+  ['Ejemplos que se ejecutan', 'Cambia los datos y mira qué pasa.', IC('<path d="M7 4v14l11-7z"/>')],
+  ['Ruta de ejercicios', 'De menos a más, con tres pistas.', IC('<circle cx="5" cy="17" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 17h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>')],
+  ['Tutor paso a paso', 'Te guía sin darte la solución.', IC('<path d="M4 5h14v10H9l-5 4z"/>')],
+  ['Mini examen', 'Comprueba lo que sabes, con tiempo.', IC('<rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 8h6M8 12h6M8 16h3"/>')],
+];
+
+/* carrusel de tarjetas: se arrastra (ratón o dedo), con flechas, teclado y puntos; una tarjeta delante cada vez */
+function carrusel(items, cara, inicial, alCambiar) {
+  const n = items.length;
+  ESC.innerHTML = `<div class="pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Tarjetas: usa las flechas para cambiar">${items.map((x, i) => `<div class="ficha" data-i="${i}"><div class="flota"><div class="cara">${cara(x)}</div></div></div>`).join('')}</div>
+    <div class="mando"><button class="circ ant" type="button" aria-label="Anterior">${CH('M11 4L6 9l5 5')}</button><span class="puntos">${items.map((_, i) => `<button type="button" aria-label="${i + 1} de ${n}"></button>`).join('')}</span><button class="circ sig" type="button" aria-label="Siguiente">${CH('M7 4l5 5-5 5')}</button></div>`;
+  const pista = ESC.querySelector('.pista'), fichas = [...pista.querySelectorAll('.ficha')], puntos = [...ESC.querySelectorAll('.puntos button')];
+  const ant = ESC.querySelector('.ant'), sig = ESC.querySelector('.sig');
+  let pos = clamp(inicial, 0, n - 1), actual = pos;
+  const hueco = () => Math.min(innerWidth * 0.62, 360);
+  function pinta() {
+    const g = hueco(), c = Math.round(pos);
+    fichas.forEach((f, i) => {
+      const o = i - pos, a = Math.abs(o);
+      f.style.transform = `translateX(${(o * g).toFixed(1)}px) translateZ(${(-a * 160).toFixed(1)}px) rotateY(${(clamp(o, -1, 1) * -22).toFixed(2)}deg)`;
+      f.style.opacity = a > 1.9 ? 0 : (1 - a * 0.42).toFixed(3);
+      f.style.zIndex = 50 - Math.round(a * 10);
+      f.classList.toggle('foc', i === c);
+      f.setAttribute('aria-hidden', i === c ? 'false' : 'true');
+      f.querySelectorAll('a').forEach(l => { l.tabIndex = i === c ? 0 : -1; });
+    });
+    puntos.forEach((p, i) => p.setAttribute('aria-current', i === c ? 'true' : 'false'));
+    ant.disabled = c === 0; sig.disabled = c === n - 1;
+  }
+  function ir(i) { actual = clamp(i, 0, n - 1); pista.classList.add('suave'); pos = actual; pinta(); alCambiar(actual); }
+  // arrastrar: el puntero solo se captura cuando de verdad se mueve, así los clics normales siguen funcionando
+  let x0 = 0, p0 = 0, t0 = 0, id = null, arr = false, tras = false;
+  pista.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; id = e.pointerId; x0 = e.clientX; p0 = pos; t0 = performance.now(); arr = false; });
+  pista.addEventListener('pointermove', e => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - x0;
+    if (!arr && Math.abs(dx) > 8) { arr = true; pista.setPointerCapture(id); pista.classList.remove('suave'); pista.classList.add('arr'); }
+    if (arr) { pos = clamp(p0 - dx / hueco(), -0.35, n - 0.65); pinta(); }
+  });
+  const suelta = e => {
+    if (e.pointerId !== id) return;
+    id = null;
+    if (!arr) return;
+    arr = false; pista.classList.remove('arr');
+    const v = (e.clientX - x0) / Math.max(16, performance.now() - t0);
+    ir(Math.round(pos - v * 0.35));
+    tras = true; setTimeout(() => { tras = false; }, 0);
+  };
+  pista.addEventListener('pointerup', suelta); pista.addEventListener('pointercancel', suelta);
+  pista.addEventListener('click', e => {
+    if (tras) { e.preventDefault(); e.stopPropagation(); return; }
+    const f = e.target.closest('.ficha');
+    if (f && +f.dataset.i !== actual) { e.preventDefault(); ir(+f.dataset.i); }
+  }, true);
+  pista.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { ir(actual + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { ir(actual - 1); e.preventDefault(); }
+    else if (e.key === 'Enter' && e.target === pista) { const l = fichas[actual].querySelector('.entrar'); if (l) location.hash = l.getAttribute('href'); }
+  });
+  ant.addEventListener('click', () => ir(actual - 1)); sig.addEventListener('click', () => ir(actual + 1));
+  puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
+  // la tarjeta de delante se inclina un poco hacia el ratón
+  const recta = k => { k.style.removeProperty('--rx'); k.style.removeProperty('--ry'); };
+  pista.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || arr) return;
+    const k = e.target.closest('.ficha.foc .cara');
+    fichas.forEach(f => { const c = f.querySelector('.cara'); if (c !== k) recta(c); });
+    if (!k) return;
+    const r = k.getBoundingClientRect();
+    k.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + 'deg');
+    k.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg');
+  });
+  pista.addEventListener('pointerleave', () => fichas.forEach(f => recta(f.querySelector('.cara'))));
+  repinta = pinta;
+  pinta();
+}
+
+function escena(p) {
+  ESC.classList.remove('entra'); void ESC.offsetWidth; ESC.classList.add('entra');
+  const m = /^ut([123])$/.exec(p[0] || '');
+  if (!m) {
+    escL.textContent = 'Programación · 1.º DAM'; escH.textContent = 'Elige por dónde empezar'; escP.hidden = true; volver.hidden = true;
+    carrusel([1, 2, 3], caraUnidad, visto.u, i => { visto.u = i; }); return;
+  }
+  const u = +m[1], ts = TEMAS.filter(x => x.ut === u), tema = ts.find(x => ID[x.d] === p[1]);
+  visto.u = u - 1; volver.hidden = false;
+  if (!tema) {
+    escL.textContent = 'Unidad ' + u; escH.textContent = UTS[u]; escP.textContent = 'Elige un apartado'; escP.hidden = false;
+    volver.href = '#/'; volver.querySelector('span').textContent = 'Unidades';
+    carrusel(ts, caraTema, visto.t[u] || 0, i => { visto.t[u] = i; }); return;
+  }
+  visto.t[u] = ts.indexOf(tema); repinta = null;
+  escL.textContent = `Unidad ${u} · apartado ${ts.indexOf(tema) + 1} de ${ts.length}`; escH.textContent = tema.t; escP.textContent = tema.s; escP.hidden = false;
+  volver.href = '#/ut' + u; volver.querySelector('span').textContent = 'Apartados';
+  ESC.innerHTML = `<div class="pasos">${PASOS.map(([t, d, ic], k) => `<div class="caja paso" style="--k:${k}"><span class="ic">${ic}</span><span><h2>${t}</h2><p>${d}</p></span><span class="tag gris">Pronto</span></div>`).join('')}</div>`;
+}
+
+/* vistas por la dirección: #/ (unidades), #/ut1, #/ut1/bucles, #/temario, #/temario/ut2, #/examen */
 function ver() {
-  const v = (location.hash.replace('#/', '') || 'inicio').split('/')[0];
+  const partes = location.hash.replace(/^#\/?/, '').split('/'), v = partes[0];
   const id = ['temario', 'examen'].includes(v) ? v : 'inicio';
   document.querySelectorAll('.v').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
-  document.querySelectorAll('.nav .key').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === id) || (a.dataset.v === id && a.setAttribute('aria-current', 'page')));
-  document.querySelectorAll('.nav .key').forEach(a => { if (a.dataset.v === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-v]').forEach(a => { if (a.dataset.v === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (id === 'inicio') escena(partes);
+  if (id === 'temario') temario(/^ut[123]$/.test(partes[1] || '') ? partes[1] : '');
   scrollTo(0, 0);
 }
 addEventListener('hashchange', ver); ver();
 
-/* tema y paleta: se guardan en este navegador */
+/* tema claro u oscuro: se guarda en este navegador */
 const R = document.documentElement, q = new URLSearchParams(location.search);
 const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };

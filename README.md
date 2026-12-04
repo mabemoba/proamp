@@ -6,4 +6,4 @@ Es una web estática: abre `index.html` o visita la versión publicada en GitHub
 
 Estado: primer boceto de la portada. Las cifras de progreso son de ejemplo.
 
-Fuentes: Poppins, Inter y JetBrains Mono, con licencia SIL Open Font License (textos en `fuentes/`).
+Fuentes: Jost, Google Sans Flex y Google Sans Code, con licencia SIL Open Font License (textos en `fuentes/`).
