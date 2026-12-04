@@ -49,16 +49,20 @@ const ESC = document.getElementById('esc'), escL = document.getElementById('esc-
 const visto = { u: 0, t: {} };
 let repinta = null;
 addEventListener('resize', () => repinta && repinta());
+document.fonts && document.fonts.ready.then(() => repinta && repinta());
 const CH = d => `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const caraUnidad = u => `<span class="img">${D[DU[u]]}</span><span class="txt"><span class="tag">Unidad ${u}</span><h2>${UTS[u]}</h2><span class="pie"><span>${TEMAS.filter(x => x.ut === u).length} apartados</span><a class="pill negro entrar" href="#/ut${u}">Entrar ${FL}</a></span></span>`;
 const caraTema = x => `<span class="img">${D[x.d]}</span><span class="txt"><span class="tag">Unidad ${x.ut}</span><h2>${x.t}</h2><p>${x.s}</p><span class="pie"><a class="pill negro entrar" href="#/ut${x.ut}/${ID[x.d]}">Empezar ${FL}</a></span></span>`;
 const IC = p => `<svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+/* partes de un apartado; los módulos (js/ejercicios.js, js/apuntes.js…) se registran en window.PROAMP_PARTES */
+window.PROAMP_PARTES = window.PROAMP_PARTES || {};
+window.PROAMP = { temas: TEMAS, uts: UTS, id: ID, dibujos: D };
 const PASOS = [
-  ['Teoría a cinco niveles', 'Del nivel niño al de experto: eliges tú.', IC('<path d="M4 18v-3M8 18v-6M12 18V9M16 18V6M20 18V3"/>')],
-  ['Ejemplos que se ejecutan', 'Cambia los datos y mira qué pasa.', IC('<path d="M7 4v14l11-7z"/>')],
-  ['Ruta de ejercicios', 'De menos a más, con tres pistas.', IC('<circle cx="5" cy="17" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 17h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>')],
-  ['Tutor paso a paso', 'Te guía sin darte la solución.', IC('<path d="M4 5h14v10H9l-5 4z"/>')],
-  ['Mini examen', 'Comprueba lo que sabes, con tiempo.', IC('<rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 8h6M8 12h6M8 16h3"/>')],
+  ['teoria', 'Teoría a cinco niveles', 'Del nivel niño al de experto: eliges tú.', IC('<path d="M4 18v-3M8 18v-6M12 18V9M16 18V6M20 18V3"/>')],
+  ['ejemplos', 'Ejemplos que se ejecutan', 'Cambia los datos y mira qué pasa.', IC('<path d="M7 4v14l11-7z"/>')],
+  ['ejercicios', 'Ruta de ejercicios', 'De menos a más, con tres pistas.', IC('<circle cx="5" cy="17" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 17h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>')],
+  ['tutor', 'Tutor paso a paso', 'Te guía sin darte la solución.', IC('<path d="M4 5h14v10H9l-5 4z"/>')],
+  ['examen', 'Mini examen', 'Comprueba lo que sabes, con tiempo.', IC('<rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 8h6M8 12h6M8 16h3"/>')],
 ];
 
 /* carrusel de tarjetas: se arrastra (ratón o dedo), con flechas, teclado y puntos; una tarjeta delante cada vez */
@@ -68,13 +72,20 @@ function carrusel(items, cara, inicial, alCambiar) {
     <div class="mando"><button class="circ ant" type="button" aria-label="Anterior">${CH('M11 4L6 9l5 5')}</button><span class="puntos">${items.map((_, i) => `<button type="button" aria-label="${i + 1} de ${n}"></button>`).join('')}</span><button class="circ sig" type="button" aria-label="Siguiente">${CH('M7 4l5 5-5 5')}</button></div>`;
   const pista = ESC.querySelector('.pista'), fichas = [...pista.querySelectorAll('.ficha')], puntos = [...ESC.querySelectorAll('.puntos button')];
   const ant = ESC.querySelector('.ant'), sig = ESC.querySelector('.sig');
-  let pos = clamp(inicial, 0, n - 1), actual = pos;
-  const hueco = () => Math.min(innerWidth * 0.62, 360);
+  let pos = clamp(inicial, 0, n - 1), actual = pos, s = 1;
+  const hueco = () => Math.min(innerWidth * 0.62, 360) * s;
+  // la vista entera tiene que caber sin bajar: si falta alto, las tarjetas se encogen (sin pasar del 60 %)
+  function mide() {
+    const alto = Math.max(...fichas.map(f => f.offsetHeight)) + 34;
+    const libre = innerHeight - (pista.getBoundingClientRect().top + scrollY) - 60;
+    s = clamp(libre / alto, 0.6, 1);
+    pista.style.height = Math.round(alto * s) + 'px';
+  }
   function pinta() {
     const g = hueco(), c = Math.round(pos);
     fichas.forEach((f, i) => {
       const o = i - pos, a = Math.abs(o);
-      f.style.transform = `translateX(${(o * g).toFixed(1)}px) translateZ(${(-a * 160).toFixed(1)}px) rotateY(${(clamp(o, -1, 1) * -22).toFixed(2)}deg)`;
+      f.style.transform = `translateX(${(o * g).toFixed(1)}px) translateZ(${(-a * 160).toFixed(1)}px) rotateY(${(clamp(o, -1, 1) * -22).toFixed(2)}deg) scale(${s.toFixed(3)})`;
       f.style.opacity = a > 1.9 ? 0 : (1 - a * 0.42).toFixed(3);
       f.style.zIndex = 50 - Math.round(a * 10);
       f.classList.toggle('foc', i === c);
@@ -128,13 +139,14 @@ function carrusel(items, cara, inicial, alCambiar) {
     k.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg');
   });
   pista.addEventListener('pointerleave', () => fichas.forEach(f => recta(f.querySelector('.cara'))));
-  repinta = pinta;
-  pinta();
+  repinta = () => { mide(); pinta(); };
+  mide(); pinta();
 }
 
 function escena(p) {
   ESC.classList.remove('entra'); void ESC.offsetWidth; ESC.classList.add('entra');
   const m = /^ut([123])$/.exec(p[0] || '');
+  document.getElementById('mas').hidden = !!m;
   if (!m) {
     escL.textContent = 'Programación · 1.º DAM'; escH.textContent = 'Elige por dónde empezar'; escP.hidden = true; volver.hidden = true;
     carrusel([1, 2, 3], caraUnidad, visto.u, i => { visto.u = i; }); return;
@@ -147,26 +159,46 @@ function escena(p) {
     carrusel(ts, caraTema, visto.t[u] || 0, i => { visto.t[u] = i; }); return;
   }
   visto.t[u] = ts.indexOf(tema); repinta = null;
+  const base = '#/ut' + u + '/' + ID[tema.d], parte = PASOS.find(x => x[0] === p[2]), fn = parte && window.PROAMP_PARTES[parte[0]];
+  if (fn) {
+    // nivel 4: una parte del apartado (la pinta su módulo)
+    escL.textContent = `Unidad ${u} · ${tema.t}`; escH.textContent = parte[1]; escP.textContent = parte[2]; escP.hidden = false;
+    volver.href = base; volver.querySelector('span').textContent = tema.t;
+    ESC.innerHTML = '<div class="parte" id="parte"></div>';
+    fn({ ut: u, id: ID[tema.d], titulo: tema.t, resumen: tema.s }, document.getElementById('parte'));
+    return;
+  }
   escL.textContent = `Unidad ${u} · apartado ${ts.indexOf(tema) + 1} de ${ts.length}`; escH.textContent = tema.t; escP.textContent = tema.s; escP.hidden = false;
   volver.href = '#/ut' + u; volver.querySelector('span').textContent = 'Apartados';
-  ESC.innerHTML = `<div class="pasos">${PASOS.map(([t, d, ic], k) => `<div class="caja paso" style="--k:${k}"><span class="ic">${ic}</span><span><h2>${t}</h2><p>${d}</p></span><span class="tag gris">Pronto</span></div>`).join('')}</div>`;
+  ESC.innerHTML = `<div class="pasos">${PASOS.map(([k, t, d, ic], i) => window.PROAMP_PARTES[k]
+    ? `<a class="caja paso" style="--k:${i}" href="${base}/${k}"><span class="ic">${ic}</span><span><h2>${t}</h2><p>${d}</p></span><span class="tag">Abrir</span></a>`
+    : `<div class="caja paso" style="--k:${i}"><span class="ic">${ic}</span><span><h2>${t}</h2><p>${d}</p></span><span class="tag gris">Pronto</span></div>`).join('')}</div>`;
 }
 
 /* vistas por la dirección: #/ (unidades), #/ut1, #/ut1/bucles, #/temario, #/temario/ut2, #/examen */
 function ver() {
   const partes = location.hash.replace(/^#\/?/, '').split('/'), v = partes[0];
-  const id = ['temario', 'examen'].includes(v) ? v : 'inicio';
+  const id = ['temario', 'examen', 'apuntes'].includes(v) ? v : 'inicio';
   document.querySelectorAll('.v').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
   document.querySelectorAll('[data-v]').forEach(a => { if (a.dataset.v === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (id === 'inicio') escena(partes);
+  if (id === 'apuntes' && window.PROAMP_PARTES.apuntes) window.PROAMP_PARTES.apuntes(document.getElementById('apuntes-app'));
   if (id === 'temario') temario(/^ut[123]$/.test(partes[1] || '') ? partes[1] : '');
   scrollTo(0, 0);
 }
 addEventListener('hashchange', ver); ver();
 
+/* los bloques de debajo aparecen al llegar a ellos (umbral 0 y, por si acaso, se muestran todos a los 2 s) */
+const revs = document.querySelectorAll('.rev');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  revs.forEach(r => io.observe(r));
+  addEventListener('scroll', function f() { if (scrollY > 40) { setTimeout(() => revs.forEach(r => r.classList.add('vis')), 2000); removeEventListener('scroll', f); } });
+} else revs.forEach(r => r.classList.add('vis'));
+
 /* tema claro u oscuro: se guarda en este navegador */
 const R = document.documentElement, q = new URLSearchParams(location.search);
 const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-R.dataset.theme = q.get('t') || leer('proamp-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+R.dataset.theme = q.get('t') || leer('proamp-tema') || 'light'; // el tema claro es el de siempre; el oscuro, solo si se elige
 document.querySelector('.tema').addEventListener('click', () => { R.dataset.theme = R.dataset.theme === 'dark' ? 'light' : 'dark'; guardar('proamp-tema', R.dataset.theme); });

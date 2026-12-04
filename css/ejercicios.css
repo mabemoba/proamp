@@ -1,0 +1,113 @@
+/* Ruta de ejercicios de ProAMP: usa las variables y piezas de proamp.css (tema claro y oscuro). */
+.ej-vacio { padding: 28px; }
+.ej-ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-bottom: 18px; }
+.ej-cuenta { font: 400 14px/1 var(--m); color: var(--ink2); }
+.ej-cuenta b { color: var(--acc); font-weight: 500; }
+.ej-nivel { display: flex; align-items: center; gap: 4px; }
+.ej-nivel .lab { font-size: 12px; color: var(--ink2); margin-right: 2px; }
+.ej-puntos { display: flex; }
+.ej-punto { width: 28px; height: 44px; display: grid; place-items: center; }
+.ej-punto i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink3); background: transparent; transition: transform .15s, background-color .15s; }
+.ej-punto:hover i { border-color: var(--ink); transform: scale(1.15); }
+.ej-punto.hecho i { background: var(--acc); border-color: var(--acc); }
+.ej-punto.actual i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--ink); }
+
+.ej-tarjeta { padding: clamp(18px, 3vw, 34px); display: grid; gap: 16px; box-shadow: var(--lift); }
+.ej-tarjeta > header { display: flex; align-items: center; gap: 12px; }
+.ej-tarjeta > header .lab { color: var(--ink2); font-size: 13px; }
+.ej-tarjeta h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; }
+.ej-enun { color: var(--ink); max-width: 72ch; }
+.ej-enun p + p, .ej-enun p + pre, .ej-enun pre + p { margin-top: 10px; }
+.ej-enun .nota { color: var(--ink2); font-size: 14px; }
+.ej-enun code, .ej-pista code, .ej-res code, .ej-nota code { font: 400 .92em var(--m); background: var(--sf2); border-radius: 6px; padding: 1px 5px; }
+.ej-enun pre { font: 400 14px/1.6 var(--m); background: var(--band); border: .8px solid var(--line); border-radius: 12px; padding: 12px 16px; overflow-x: auto; }
+.ej-req { padding-left: 20px; color: var(--ink2); font-size: 14.5px; }
+.ej-nota { font-size: 14px; color: var(--ink2); }
+
+/* editor */
+.ed { --lh: 24px; --ed-py: 12px; --ed-px: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); font: 400 14px/24px var(--m); position: relative; background: var(--sf2); border: .8px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-ligatures: none; }
+.ed-gut { padding: var(--ed-py) 10px var(--ed-py) 14px; min-width: 3em; text-align: right; color: var(--ink3); user-select: none; border-right: .8px solid var(--line); }
+.ed-gut span { display: block; height: var(--lh); }
+.ed-gut span.cur { color: var(--ink); } .ed-gut span.e { color: var(--bad); }
+.ed-scroll { overflow-x: auto; overflow-y: hidden; position: relative; }
+.ed-wrap { position: relative; min-width: 100%; width: max-content; }
+.ed-hl, .ed textarea { margin: 0; padding: var(--ed-py) calc(var(--ed-px) + 4ch) var(--ed-py) var(--ed-px); font: inherit; line-height: var(--lh); white-space: pre; tab-size: 4; border: 0; letter-spacing: 0; }
+.ed-hl { color: var(--ink); pointer-events: none; }
+.ed textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); outline: none; z-index: 2; }
+.ed textarea::selection { background: var(--acc-soft); }
+.ed.ro textarea { cursor: default; caret-color: transparent; }
+.ed-marks { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.ed .ln-bg { position: absolute; left: 0; right: 0; height: var(--lh); }
+.ed .ln-bg.err { background: var(--bad-soft); }
+.ed .sq { position: absolute; height: calc(var(--lh) - 2px); border-bottom: 2px solid var(--bad); }
+.ed .lens { display: none; }
+.ed:focus-within { border-color: var(--ink2); }
+.ed-hl .k, .ed-hl .kt { color: #8B3A2F; } .ed-hl .kt { font-style: italic; }
+.ed-hl .t { color: #1A6A8A; } .ed-hl .m { color: #7A4FA0; } .ed-hl .n { color: #A34A2B; }
+.ed-hl .s { color: #188038; } .ed-hl .c { color: var(--ink3); font-style: italic; } .ed-hl .xbad { color: var(--bad); }
+:root[data-theme="dark"] .ed-hl .k, :root[data-theme="dark"] .ed-hl .kt { color: #E6A57E; }
+:root[data-theme="dark"] .ed-hl .t { color: #7FC4E0; } :root[data-theme="dark"] .ed-hl .m { color: #C3A0E8; }
+:root[data-theme="dark"] .ed-hl .n { color: #F0B98C; } :root[data-theme="dark"] .ed-hl .s { color: #5BD38A; }
+
+.ej-acc, .ej-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ej-acc { margin-top: 12px; }
+.ej-pie { padding-top: 16px; border-top: .8px solid var(--line); }
+.ej-sp { flex: 1; }
+.ej-pie .pill:disabled, .ej-acc .pill:disabled { opacity: .45; cursor: default; }
+.ej-sig.pulso { animation: ej-pulso 1.1s ease 2; }
+@keyframes ej-pulso { 50% { box-shadow: 0 0 0 6px var(--acc-soft); } }
+
+/* consola */
+.ej-con { margin-top: 12px; border: .8px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--band); }
+.ej-conbar { padding: 8px 16px; border-bottom: .8px solid var(--line); font-size: 13px; color: var(--ink2); }
+.ej-est { display: inline-flex; align-items: center; gap: 8px; }
+.ej-est i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink3); }
+.ej-est.bien i { background: var(--ok); } .ej-est.mal i { background: var(--bad); } .ej-est.esp i { background: var(--acc); }
+.ej-out { padding: 12px 16px; font: 400 14px/1.7 var(--m); white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto; min-height: 48px; }
+.ej-out .o-err { color: var(--bad); } .ej-out .o-in { color: var(--acc); }
+.ej-out .o-sys { display: block; font-family: var(--f); font-size: 13.5px; color: var(--ink2); margin-top: 6px; }
+.ej-out .o-ce { display: block; color: var(--bad); font-family: var(--f); margin: 2px 0; }
+.ej-out .o-ce b { font-family: var(--m); font-weight: 500; margin-right: 8px; }
+.ej-in { display: inline-flex; min-width: 40%; }
+.ej-in input { background: transparent; border: 0; border-bottom: 1px solid var(--acc); color: var(--acc); font: inherit; font-size: 16px; outline: none; min-width: 12ch; width: 100%; min-height: 32px; }
+.ej-ayuda { display: block; font: 400 13px var(--f); color: var(--ink2); margin-top: 6px; }
+
+/* tabla de pruebas */
+.ej-tabla { margin-top: 12px; }
+.ej-res { font-weight: 500; margin: 6px 0; }
+.ej-res.bien { color: var(--ok); } .ej-res.mal { color: var(--bad); }
+.ej-scroll { overflow-x: auto; border: .8px solid var(--line); border-radius: 14px; }
+.ej-tabla table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ej-tabla th { text-align: left; font: 400 12px var(--m); color: var(--ink2); padding: 8px 12px; border-bottom: .8px solid var(--line); background: var(--sf2); }
+.ej-tabla td { padding: 8px 12px; vertical-align: top; border-bottom: .8px solid var(--line2); }
+.ej-tabla tr:last-child td { border-bottom: 0; }
+.ej-tabla pre { font: 400 13px/1.5 var(--m); white-space: pre-wrap; max-width: 36ch; max-height: 160px; overflow: auto; }
+.ej-tabla small { color: var(--ink2); }
+.ej-marca { font-weight: 600; font-size: 18px; width: 34px; text-align: center; }
+.ej-tabla tr.bien .ej-marca { color: var(--ok); } .ej-tabla tr.mal .ej-marca { color: var(--bad); }
+.ej-tabla tr.mal { background: var(--bad-soft); }
+
+/* pistas y solución */
+.ej-pistas { display: grid; gap: 8px; }
+.ej-pista, .ej-sol { background: var(--band); border: .8px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+.ej-pista .lab, .ej-sol .lab { font-size: 12px; color: var(--acc); }
+.ej-pista p, .ej-sol p { margin-top: 4px; }
+.ej-solcod { margin: 8px 0 12px; }
+
+/* tipo test */
+.ej-ops { display: grid; gap: 10px; margin-top: 4px; }
+.ej-op { display: flex; align-items: center; gap: 14px; text-align: left; min-height: 56px; padding: 8px 16px 8px 8px; border: .8px solid var(--line); border-radius: 999px; background: var(--sf); transition: border-color .15s, background-color .15s; }
+.ej-op:hover:not(:disabled) { border-color: var(--ink2); }
+.ej-op.bien { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--sf)); }
+.ej-op.mal { border-color: var(--bad); background: var(--bad-soft); }
+.ej-op:disabled { cursor: default; }
+.ej-op .circ { font: 500 15px var(--m); }
+
+@media (max-width: 640px) {
+  .ej-tarjeta { padding: 16px; border-radius: 16px; }
+  .ed { font-size: 13px; --lh: 22px; line-height: 22px; }
+  .ed-gut { min-width: 2.4em; padding-left: 6px; padding-right: 6px; }
+  .ej-acc .pill, .ej-pie .pill { flex: 1 1 auto; min-height: 44px; }
+  .ej-sp { display: none; }
+  .ej-op { border-radius: 22px; }
+}

@@ -9,7 +9,9 @@
 <title>ProAMP · Programación de 1.º DAM</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/proamp.css?v=6">
+<link rel="stylesheet" href="css/proamp.css?v=8">
+<link rel="stylesheet" href="css/ejercicios.css?v=8">
+<link rel="stylesheet" href="css/apuntes.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -32,6 +34,7 @@
       <span class="marca" aria-hidden="true">Pro<b>AMP</b></span>
     </a>
     <a class="nav-l" href="#/temario" data-v="temario">Temario</a>
+    <a class="nav-l" href="#/apuntes" data-v="apuntes">Apuntes</a>
     <span class="top-sp"></span>
     <button class="circ tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
       <svg class="luna" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -51,6 +54,29 @@
       <p class="sub" id="esc-sub" hidden></p>
     </div>
     <div class="esc" id="esc"></div>
+
+    <!-- debajo del carrusel, solo en la primera pantalla: dos bloques que aparecen al bajar -->
+    <div class="mas" id="mas">
+      <section class="bloque rev" aria-labelledby="h-b1">
+        <div class="bl-txt"><p class="lab">Practica examen</p><h2 id="h-b1">Exámenes como los de clase</h2><p>Simulacros nuevos cada vez, en el ordenador o en papel, y los exámenes que ya se hicieron, resueltos pregunta a pregunta.</p><a class="pill negro" href="#/examen">Practicar <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="bl-fig">
+          <div class="caja comp mini"><div class="img osc"><b>Examen 3</b><span>UT2 y UT3</span></div><div class="cuerpo"><div class="fila"><span class="tag melo">Examen de clase</span><span>10 puntos</span></div><h3>Tercer examen</h3><p>Matrices, burbuja, cifrado y el teorema de la programación estructurada.</p></div></div>
+          <div class="caja comp mini"><div class="img osc"><b>Simulacro</b><span>a tu medida</span></div><div class="cuerpo"><div class="fila"><span class="tag">Nuevo cada vez</span><span>4 preguntas</span></div><h3>Bucles, funciones y arrays</h3><p>Se corrige solo: funciona, cumple el enunciado y compila.</p></div></div>
+        </div>
+      </section>
+      <section class="bloque rev inv" aria-labelledby="h-b2">
+        <div class="bl-txt"><p class="lab">Apuntes</p><h2 id="h-b2">Tus apuntes, a tu medida</h2><p>Elige los apartados y cuánto detalle quieres, y sale un documento listo para repasar en pantalla o imprimir.</p><a class="pill negro" href="#/apuntes">Crear apuntes <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="bl-fig"><div class="papel" aria-hidden="true"><p class="p-lab">Apuntes · Unidad 2</p><p class="p-h">Bucles</p><p class="p-t">Un bucle repite un bloque de instrucciones mientras se cumpla una condición. Java tiene tres: <code>while</code>, <code>do-while</code> y <code>for</code>.</p><pre><code>for (int i = 1; i &lt;= 3; i++) {
+    System.out.println(i);
+}</code></pre><p class="p-h2">Errores típicos</p><p class="p-t">Olvidar cambiar la variable de la condición: el bucle no termina nunca.</p></div></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- APUNTES: generador de documentos de estudio (módulo js/apuntes.js) -->
+  <section class="v" id="v-apuntes" aria-labelledby="h-apuntes">
+    <div class="cab-s"><div><p class="lab">Apuntes</p><h1 id="h-apuntes">Generador de apuntes</h1><p class="sub">Elige qué apartados quieres, cuánto detalle y qué incluir. El documento sale listo para leer en pantalla o imprimir en PDF.</p></div></div>
+    <div id="apuntes-app"><p class="pronto-txt">Esta parte se está preparando.</p></div>
   </section>
 
   <!-- TEMARIO -->
@@ -125,6 +151,12 @@
     </div>
   </section>
 </main>
-<script src="js/proamp.js?v=6"></script>
+<script src="js/java.js?v=8"></script>
+<script src="js/editor.js?v=8"></script>
+<script src="js/datos-ejercicios.js?v=8"></script>
+<script src="js/ejercicios.js?v=8"></script>
+<script src="js/datos-apuntes.js?v=8"></script>
+<script src="js/apuntes.js?v=8"></script>
+<script src="js/proamp.js?v=8"></script>
 </body>
 </html>
