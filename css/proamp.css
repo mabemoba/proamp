@@ -131,7 +131,7 @@ main { padding: 0 0 96px; }
 .bl-fig { display: grid; gap: 16px; }
 .comp.mini { grid-template-columns: 170px minmax(0, 1fr); }
 .comp.mini .img { min-height: 150px; }
-.papel { background: var(--sf); border: .8px solid var(--line); border-radius: 20px; padding: 28px 30px 32px; box-shadow: var(--lift); transform: rotate(-1.2deg); max-width: 520px; justify-self: center; }
+.papel { background: var(--sf); border: .8px solid var(--line); border-radius: 20px; padding: 28px 30px 32px; box-shadow: var(--lift); max-width: 520px; justify-self: center; }
 .papel .p-lab { font: 400 12.5px/1 var(--m); color: var(--ink2); }
 .papel .p-h { font: 400 28px/1.15 var(--h); margin-top: 12px; }
 .papel .p-h2 { font: 400 19px/1.2 var(--h); margin-top: 18px; }
