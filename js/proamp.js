@@ -178,7 +178,7 @@ function escena(p) {
 /* vistas por la dirección: #/ (unidades), #/ut1, #/ut1/bucles, #/temario, #/temario/ut2, #/examen */
 function ver() {
   const partes = location.hash.replace(/^#\/?/, '').split('/'), v = partes[0];
-  const id = ['temario', 'examen', 'apuntes'].includes(v) ? v : 'inicio';
+  const id = ['temario', 'examen', 'apuntes', 'guia'].includes(v) ? v : 'inicio';
   document.querySelectorAll('.v').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
   document.querySelectorAll('[data-v]').forEach(a => { if (a.dataset.v === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (id === 'inicio') escena(partes);

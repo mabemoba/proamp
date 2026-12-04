@@ -18,7 +18,8 @@
 .ap-barra .pill { height: 40px; font-size: 15px; }
 
 /* ---------- la hoja ---------- */
-.ap-hoja { background: var(--sf); border: .8px solid var(--line); border-radius: 20px; padding: clamp(22px, 5vw, 56px); max-width: 860px; margin: 0 auto; font-size: 16.5px; line-height: 1.65; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.ap-hoja, .ap-hoja *, .ap-cod { min-width: 0; }
+.ap-hoja { max-width: min(860px, 100%); background: var(--sf); border: .8px solid var(--line); border-radius: 20px; padding: clamp(22px, 5vw, 56px); max-width: 860px; margin: 0 auto; font-size: 16.5px; line-height: 1.65; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .ap-teoria { margin: 0 auto; max-width: 820px; }
 .ap-hoja h1, .ap-hoja h2, .ap-hoja h3 { text-align: left; hyphens: manual; }
 .ap-portada { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -43,7 +44,7 @@
 .ap-hoja li { margin-bottom: 4px; }
 .ap-hoja strong { font-weight: 500; }
 .ap-hoja p code, .ap-hoja li code, .ap-hoja td code, .ap-hoja th code { font-size: .88em; background: var(--sf2); padding: 1px 6px; border-radius: 6px; hyphens: none; white-space: nowrap; }
-.ap-hoja pre { font: 400 14px/1.6 var(--m); background: var(--sf2); border: .8px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 0 0 14px; overflow-x: auto; text-align: left; hyphens: none; white-space: pre; }
+.ap-hoja pre { font: 400 14px/1.6 var(--m); background: var(--sf2); border: .8px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 0 0 14px; overflow-x: auto; max-width: 100%; text-align: left; hyphens: none; white-space: pre; }
 .ap-hoja pre code { background: none; padding: 0; font: inherit; white-space: pre; }
 .ap-hoja pre.pseudo { border-left: 3px solid var(--acc); border-radius: 4px 14px 14px 4px; }
 .ap-cod { margin: 16px 0; }
@@ -95,3 +96,6 @@
   .ap-cod, .ap-err, .ap-res, .ap-hoja table { break-inside: avoid; }
   .ap-hoja table { display: table; }
 }
+
+/* el código suelto dentro del texto puede partirse en el móvil */
+.ap-hoja :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
