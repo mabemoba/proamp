@@ -122,7 +122,8 @@ body.claro #concep-simbolo .chispa { fill: #A34A2B; }
 #app .cifra.cero { background: transparent; border: .8px dashed var(--border); }
 #app .slide .entrar { height: 38px; padding: 0 16px; border-radius: 999px; background: var(--text); color: var(--bg); font-family: var(--f-ui); font-weight: 500; font-size: 13.5px; }
 #app .escena::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--text) 9%, transparent), transparent); }
-#app .escena:focus-visible .slide.activa { outline-color: var(--text); }
+/* sin contorno en las tarjetas del carrusel al girarlo con el teclado (Andrew, 2026-12-05) */
+#app .escena:focus-visible .slide.activa, #app .slide:focus, #app .slide:focus-visible { outline: none; }
 #app .punto { border: .8px solid var(--border); font-family: var(--f-mono); font-weight: 400; font-size: 12px; }
 #app .punto:hover { background: var(--surface-2); }
 #app .punto[aria-current="true"] { background: transparent; border-color: var(--text); color: var(--text); }
