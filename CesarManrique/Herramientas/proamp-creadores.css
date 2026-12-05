@@ -1,0 +1,133 @@
+/* =====================================================================
+   Estilo ProAMP para los creadores de examen y el TutorBD (copia local).
+   Se enlaza al final del <head> de cada página, después de su propio
+   <style>: cambia colores, letra, bordes y sombras. El funcionamiento
+   de cada creador no se toca.
+   ===================================================================== */
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(RepasoExamenes/fuentes/jost-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Google Sans Flex"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(RepasoExamenes/fuentes/google-sans-flex-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Google Sans Code"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(RepasoExamenes/fuentes/google-sans-code-400-latin.woff2) format("woff2"); }
+
+/* ---------- letra: títulos en Jost, texto en Google Sans Flex, código y etiquetas en Google Sans Code ---------- */
+:root {
+  --f-marca: "Jost", "Google Sans Flex", system-ui, sans-serif;
+  --f-titulo: "Jost", "Google Sans Flex", system-ui, sans-serif;
+  --f-texto: "Google Sans Flex", system-ui, sans-serif;
+  --f-prosa: "Google Sans Flex", system-ui, sans-serif;
+  --f-ui: "Google Sans Code", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --f-mono: "Google Sans Code", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --f-sans: "Google Sans Flex", system-ui, sans-serif;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 20px;
+}
+html, html * { font-synthesis: none; }
+
+/* ---------- colores: blanco y tinta, bordes finos, cobre de acento ---------- */
+:root, .concep, html[data-tema="claro"] {
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F3F2; --surface-3: #ECECEC;
+  --border: #D9D9D9; --border-strong: #C4C4C4; --linea-suave: #ECECEC;
+  --text: #1F1F1F; --text-2: #5F6368; --text-3: #6F757A;
+  --accent-text: #A34A2B; --focus: #1F1F1F; --th-bg: #1F1F1F;
+  --glass: rgba(255, 255, 255, .94);
+  --cobre: #A34A2B; --cobre-suave: #F6E7DF; --crema: #F7F2EB; --info-bg: #F7F2EB; --ok: #188038; --ok-txt: #188038; --warn: #B06000; --warn-txt: #8A4B1D; --error: #C5221F; --err-txt: #C5221F;
+  --c-azul: #1F1F1F; --c-azul-2: #5F6368; --c-morado: #A34A2B; --c-morado-2: #A34A2B; --c-rosa: #A34A2B; --c-rosa-2: #A34A2B;
+  --c-gradiente: linear-gradient(135deg, #1F1F1F, #1F1F1F);
+  --c-gradiente-h: linear-gradient(90deg, #A34A2B, #A34A2B);
+  --lift: 0 1px 2px rgba(0, 0, 0, .06), 0 14px 34px -14px rgba(0, 0, 0, .22);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+.concep-dark, [data-concep="dark"], html[data-tema="oscuro"] {
+  --bg: #000000; --surface: #111111; --surface-2: #1C1C1C; --surface-3: #232425;
+  --border: #3A3B3D; --border-strong: #4A4B4D; --linea-suave: #232425;
+  --text: #E8EAED; --text-2: #9AA0A6; --text-3: #8A9096;
+  --accent-text: #D98C5F; --focus: #E8EAED; --th-bg: #1C1C1C;
+  --glass: rgba(0, 0, 0, .9);
+  --cobre: #D98C5F; --cobre-suave: #2A1A12; --crema: #0E0D0C; --info-bg: #1C1A18; --ok: #5BD38A; --ok-txt: #5BD38A; --warn: #F0B98C; --warn-txt: #F0B98C; --error: #F28B82; --err-txt: #F28B82;
+  --c-azul: #E8EAED; --c-azul-2: #9AA0A6; --c-morado: #D98C5F; --c-morado-2: #D98C5F; --c-rosa: #D98C5F; --c-rosa-2: #D98C5F;
+  --c-gradiente: linear-gradient(135deg, #2A2B2D, #2A2B2D);
+  --c-gradiente-h: linear-gradient(90deg, #D98C5F, #D98C5F);
+  --lift: 0 1px 2px rgba(0, 0, 0, .6), 0 16px 36px -14px rgba(0, 0, 0, .9);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+body { background: #000; }
+body.claro, html.concep body, html[data-theme="light"] body, html[data-tema="claro"] body { background: #fff; }
+#app { font-family: var(--f-prosa); }
+:is(#app, .app) :is(h1, h2, h3) { font-weight: 400; letter-spacing: -.01em; }
+.hero .halo { display: none; }
+
+/* ---------- marca: símbolo en tinta con el destello en cobre ---------- */
+#cg stop { stop-color: #E8EAED; }
+body.claro #cg stop, html.concep #cg stop, html[data-theme="light"] #cg stop, html[data-tema="claro"] #cg stop { stop-color: #1F1F1F; }
+#cf stop { stop-color: #D98C5F; }
+body.claro #cf stop, html.concep #cf stop, html[data-theme="light"] #cf stop, html[data-tema="claro"] #cf stop { stop-color: #A34A2B; }
+:is(#concep-simbolo, .lockup) .chispa { fill: #D98C5F; }
+body.claro :is(#concep-simbolo, .lockup) .chispa, html.concep :is(#concep-simbolo, .lockup) .chispa, html[data-theme="light"] :is(#concep-simbolo, .lockup) .chispa, html[data-tema="claro"] :is(#concep-simbolo, .lockup) .chispa { fill: #A34A2B; }
+.c-wordmark { font-family: var(--f-marca) !important; font-weight: 400 !important; font-size: 1.45em; letter-spacing: -.01em !important; text-transform: none !important; }
+.c-wordmark b { font-weight: 500 !important; }
+.c-lockup svg { width: .78em !important; height: 2.2em !important; }
+
+/* ---------- barra superior ---------- */
+.top { background: var(--glass) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: .8px solid var(--linea-suave) !important; }
+.top::after { display: none !important; }
+.top .modulo b { font-family: var(--f-titulo); font-weight: 400; font-size: 15px; }
+.progreso { border-radius: 999px; border-width: .8px; }
+
+/* ---------- botones: píldoras, la principal en tinta ---------- */
+.btn, .c-btn { border-radius: 999px !important; border-width: .8px; font-family: var(--f-sans); font-weight: 500; box-shadow: none; }
+.btn--primary, .btn.pri, .c-btn--primary, .btn--run { background: var(--text) !important; border-color: var(--text) !important; color: var(--bg) !important; box-shadow: none !important; filter: none !important; }
+.btn--primary:hover, .btn.pri:hover, .c-btn--primary:hover, .btn--run:hover { opacity: .86; }
+.btn--primary svg, .btn.pri svg, .btn--run svg { color: inherit; }
+.icon-btn { border-radius: 50% !important; }
+.btn--ghost { border-color: transparent; }
+
+/* ---------- etiquetas pequeñas en monoespaciada, sin mayúsculas ---------- */
+.eyebrow, .c-eyebrow, .seccion-t, .lbl, .stat .l, .q .meta {
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: var(--text-2); font-family: var(--f-mono) !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; }
+.eyebrow, .c-eyebrow { color: var(--text) !important; font-size: 13px !important; }
+.q .meta .n { color: var(--cobre); font-weight: 500; }
+
+/* ---------- inicio de cada creador ---------- */
+.hero h1 { font-weight: 400 !important; letter-spacing: -.01em !important; }
+.stat { border: .8px solid var(--border); border-radius: 16px; background: var(--surface); }
+.stat .v { font-family: var(--f-titulo); font-weight: 400; }
+.card { border: .8px solid var(--border); border-radius: 20px; background: var(--surface); }
+.card--accent::before, .card::before { display: none !important; }
+.card h2 { font-family: var(--f-titulo); font-weight: 400; font-size: 19px; }
+.reglas li::before { background: var(--cobre); }
+.check { border: .8px solid var(--border); border-radius: 14px; font-family: var(--f-sans); }
+.nota-chip { border-width: .8px; font-weight: 400; }
+.lista-fallos li { border: .8px solid var(--border); border-radius: 14px; }
+textarea.copia { border: .8px solid var(--border); border-radius: 14px; }
+
+/* ---------- preguntas ---------- */
+.q { border: .8px solid var(--border); border-radius: 20px; background: var(--surface); }
+.q h3 { font-weight: 400; }
+.opt { border: .8px solid var(--border); border-radius: 14px; }
+.opt:hover { border-color: var(--text-3); }
+.opt .l { border-radius: 50%; border-width: .8px; font-weight: 500; }
+.expl { border-left-width: 2px; border-radius: 0 14px 14px 0; }
+.expl b { font-weight: 500; }
+.barra-fija { border-top: .8px solid var(--linea-suave); background: var(--glass); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.puntos a { border-radius: 50%; border-width: .8px; font-weight: 400; }
+.estado { font-weight: 400; }
+
+/* ---------- resultado ---------- */
+.resultado .big { font-weight: 400; letter-spacing: -.02em; }
+.resultado .veredicto { font-weight: 400; font-size: 17px; }
+.medidor { height: 6px; }
+
+/* ---------- piezas de Programación y Bases de datos ---------- */
+.qtab { border-radius: 999px; }
+.qtab[aria-current="true"]::after { background: var(--text); }
+.chip, .pill, .count-pill, .tag, .badge { border-radius: 999px; }
+.resume, .explain, .notice, .score-hero, .bar-card, .hoja, .up-q, .work, .brief, .ide, .console, .dlg, .panel, .real-row, .err-card, .tip, .q-wrap, .report, .rq { border-radius: 20px; }
+.focus-dots button.on, .paso-btn.actual .n { background: var(--text) !important; color: var(--bg) !important; }
+.como { border-image: none !important; border-left: 2px solid var(--cobre) !important; border-radius: 0 14px 14px 0; }
+.final .grad { color: var(--cobre) !important; }
+
+/* ---------- TutorBD: la palabra de la marca es una imagen; se sustituye por texto en Jost ---------- */
+.lockup img { display: none; }
+.lockup svg { order: 0; }
+.lockup .c-wordmark { order: 1; font-size: 21px !important; line-height: 1; color: var(--text); }
+.lockup svg { width: 11px !important; height: 32px !important; }
+.lockup .app { order: 2; font-family: var(--f-titulo); font-weight: 400; border-left-width: .8px; }

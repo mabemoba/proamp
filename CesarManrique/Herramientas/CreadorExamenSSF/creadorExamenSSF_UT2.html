@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creador de examen UT2 · Sistemas informáticos</title>
+<meta name="description" content="Creador de examen de Sistemas informáticos: 16 preguntas tipo test y 2 de desarrollo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%238B3A2F%22%2F%3E%3Csvg%20x%3D%228.5%22%20y%3D%221%22%20width%3D%2215%22%20height%3D%2230%22%20viewBox%3D%2216%2026%2068%20194%22%3E%3Cg%20transform%3D%22rotate(180%2050%20110)%22%3E%3Cpath%20fill%3D%22%23F3D3BE%22%20d%3D%22M44%20104%20C40%2084%2050%2066%2047%2044%20C46%2034%2042%2022%2034%206%20C41%2013%2045%2019%2047%2025%20C48%2017%2048%2012%2048%207%20C54%2020%2056%2032%2056%2046%20C57%2066%2061%2086%2057%20104%20Z%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M40%20108%20C33%20103%2028%2097%2025%2090%20C31%2095%2036%2098%2042%20101%20Z%20M60%20108%20C67%20103%2072%2097%2075%2090%20C69%2095%2064%2098%2058%20101%20Z%22%2F%3E%3Cpath%20d%3D%22M45%20138%20H55%20L56%20145%20L54%20147%20L56%20154%20L54%20156%20L56%20163%20L54%20165%20L55%20172%20H45%20L46%20165%20L44%20163%20L46%20156%20L44%20154%20L46%20147%20L44%20145%20Z%22%2F%3E%3Cpath%20d%3D%22M36%20186%20C38%20177%2044%20172%2050%20172%20C56%20172%2062%20177%2064%20186%20L60%20181%20L58%20187%20L54%20180%20L50%20186%20L46%20180%20L42%20187%20L40%20181%20Z%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%22122%22%20r%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20fill%3D%22%23F3D3BE%22%20d%3D%22M50%20112%20L55%20122%20L50%20133%20L45%20122%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   ConcepDesign — tokens y componentes base de la marca CONCEP
+   Fuente: Manual de Identidad Visual CONCEP (references/manual-identidad-concep.pdf)
+   Uso: pega este bloque entero en el <style> de la pieza (los artifacts
+   no cargan CSS local) o enlázalo con <link> en un proyecto.
+   Fuentes: añade antes
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+   ===================================================================== */
+
+:root {
+  /* ---- Paleta oficial (estricta) ---- */
+  --c-azul: #0052FF;        /* inicio del degradado: tecnología, estructura */
+  --c-azul-2: #00D2FF;      /* secundario */
+  --c-morado: #7A22FF;      /* transición: creatividad, IA */
+  --c-morado-2: #8A2BE2;    /* secundario */
+  --c-rosa: #FF007A;        /* cierre y destello: energía */
+  --c-rosa-2: #FF2E93;      /* secundario */
+  --c-negro: #0B0B0C;       /* fondo oscuro, texto sobre claro */
+  --c-blanco: #FFFFFF;      /* texto sobre oscuro, fondo PDF */
+
+  /* ---- Degradado oficial ---- */
+  --c-gradiente: linear-gradient(135deg, #0052FF 0%, #7A22FF 50%, #FF007A 100%);
+  --c-gradiente-h: linear-gradient(90deg, #0052FF 0%, #7A22FF 50%, #FF007A 100%);
+
+  /* ---- Tipografía ---- */
+  --f-marca: "Comfortaa", "Poppins", system-ui, sans-serif;   /* SOLO el wordmark CONCEP, nunca párrafos */
+  --f-titulo: "Poppins", "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --t-xs: .75rem;  --t-sm: .875rem; --t-base: 1rem;  --t-lg: 1.125rem;
+  --t-xl: 1.375rem; --t-2xl: 1.75rem; --t-3xl: 2.25rem; --t-4xl: clamp(2.5rem, 5vw, 3.5rem);
+  --t-hero: clamp(3rem, 8vw, 5.5rem);
+
+  /* ---- Espacio (base 4) ---- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* ---- Radios: esquinas suavemente redondeadas ---- */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-full: 999px;
+
+  /* ---- Movimiento ---- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-1: 140ms; --dur-2: 240ms; --dur-3: 420ms;
+
+}
+
+/* ---- Tema CLARO (documentos, PDF) — por defecto, y también en .concep anidado dentro de oscuro ---- */
+:root, .concep {
+  --bg: #FFFFFF;
+  --surface: #F6F6F9;
+  --surface-2: #EEEEF3;
+  --border: #E4E4EB;
+  --border-strong: #CFCFD9;
+  --text: #0B0B0C;
+  --text-2: #4E4E5A;
+  --text-3: #7A7A87;
+  --accent-text: #0047E0;   /* enlaces/acento legible sobre blanco */
+  --th-bg: #0B0B0C;         /* cabecera de tabla */
+  --focus: #7A22FF;
+  --glass: rgba(255, 255, 255, .72);
+  --shadow: 0 1px 2px rgba(11,11,12,.06), 0 8px 24px rgba(11,11,12,.06);
+  --ok: #0E9F6E; --warn: #C27803; --error: #E0115F;
+  color-scheme: light;
+}
+
+/* ---- Tema OSCURO (apps, web) — preferente en interfaces ---- */
+.concep-dark, [data-concep="dark"] {
+  --bg: #0B0B0C;
+  --surface: #131316;
+  --surface-2: #1B1B20;
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --text: #F5F5F7;
+  --text-2: #A6A6B3;
+  --text-3: #6F6F7C;
+  --accent-text: #7DA2FF;   /* tinte claro del azul: legible sobre negro */
+  --th-bg: #1B1B20;
+  --focus: #A274FF;
+  --glass: rgba(19, 19, 22, .62);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 40px rgba(0,0,0,.45);
+  --ok: #34D399; --warn: #FBBF24; --error: #FF2E93;
+  color-scheme: dark;
+}
+
+/* =========================== Base =========================== */
+.concep, .concep-dark { background: var(--bg); color: var(--text); font-family: var(--f-texto); font-size: var(--t-base); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.concep h1, .concep h2, .concep h3, .concep-dark h1, .concep-dark h2, .concep-dark h3 { font-family: var(--f-titulo); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5em; text-wrap: balance; }
+:where(.concep, .concep-dark) a:where(:not(.c-btn, .c-lockup)) { color: var(--accent-text); text-underline-offset: 3px; }
+.c-lockup { color: var(--text); }
+/* Todo <svg><use href="#concep-simbolo"/></svg> debe llevar viewBox="0 0 200 200" para escalar bien. */
+.concep :focus-visible, .concep-dark :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* ========================= Marca ========================= */
+.c-wordmark { font-family: var(--f-marca); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.c-lockup { display: inline-flex; align-items: center; gap: .5em; text-decoration: none; }
+.c-lockup svg { width: 1.9em; height: 1.9em; }
+.c-lockup--vertical { flex-direction: column; gap: .35em; }
+.c-eyebrow { font: 600 var(--t-xs)/1 var(--f-titulo); letter-spacing: .18em; text-transform: uppercase; background: var(--c-gradiente-h); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c-grad-text { background: var(--c-gradiente-h); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c-accent-line { height: 3px; border: 0; border-radius: 3px; background: var(--c-gradiente-h); margin: 0; }
+
+/* ======================= Componentes ======================= */
+.c-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-5); border-radius: var(--r-md); border: 1px solid transparent; font: 600 var(--t-sm)/1 var(--f-titulo); letter-spacing: .01em; cursor: pointer; text-decoration: none; transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2); }
+.c-btn:active { transform: scale(.98); }
+.c-btn--primary { background: var(--c-gradiente); color: #fff; box-shadow: 0 6px 24px -8px rgba(122, 34, 255, .6); }
+.c-btn--primary:hover { box-shadow: 0 10px 32px -8px rgba(255, 0, 122, .55); }
+.c-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.c-btn--secondary:hover { background: var(--surface-2); }
+.c-btn--ghost { background: transparent; color: var(--text-2); }
+.c-btn--ghost:hover { color: var(--text); background: var(--surface); }
+.c-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.c-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
+.c-card--glass { background: var(--glass); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.c-card--accent { position: relative; overflow: hidden; }
+.c-card--accent::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--c-gradiente-h); }
+
+.c-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-full); font: 500 var(--t-xs)/1 var(--f-texto); background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.c-badge--ai { color: #fff; background: var(--c-gradiente); border: 0; }
+.c-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
+.c-field { display: grid; gap: 6px; }
+.c-label { font: 500 var(--t-sm)/1.3 var(--f-texto); color: var(--text-2); }
+.c-input { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: 400 var(--t-base)/1 var(--f-texto); transition: border-color var(--dur-2), box-shadow var(--dur-2); }
+.c-input:focus { outline: none; border-color: var(--c-morado); box-shadow: 0 0 0 3px rgba(122, 34, 255, .25); }
+.c-hint { font-size: var(--t-xs); color: var(--text-3); }
+.c-hint--error { color: var(--error); }
+
+/* Tablas: cabecera oscura, filas aireadas (igual que el manual) */
+.c-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
+.c-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.c-table th { background: #0B0B0C; color: #fff; text-align: left; font: 600 var(--t-sm)/1.3 var(--f-titulo); padding: 12px 16px; }
+.c-table td { padding: 12px 16px; border-top: 1px solid var(--border); color: var(--text-2); vertical-align: top; }
+.c-table td:first-child { color: var(--text); font-weight: 600; }
+.c-table tr:nth-child(even) td { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.c-table th { background: var(--th-bg); }
+
+.c-code { font-family: var(--f-mono); font-size: .9em; background: #0B0B0C; color: #fff; padding: 2px 8px; border-radius: 6px; }
+
+/* Al imprimir, el texto con degradado (background-clip:text) deja un recuadro: pásalo a color sólido */
+@media print {
+  .c-eyebrow { background: none; color: var(--c-morado); }
+  .c-grad-text { background: none; color: var(--c-rosa); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concep *, .concep-dark * { transition: none !important; animation: none !important; }
+}
+
+/* ===== CONCEP · Creador de examen SSF — mismo estilo que el menú de repaso y el creador de DJK ===== */
+:root {
+  --f-ui: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --f-prosa: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* Color de SSF (portada de EVAGD), el mismo que en el menú de repaso. Es muy oscuro:
+     en claro lleva tinta blanca; en oscuro se aclara para que se vea sobre el fondo negro. */
+  --asig: #15427B;
+  --asig-tinta: #FFFFFF;
+}
+.concep-dark { --asig: #6E9BE0; --asig-tinta: #0B0B0C; }
+/* Contraste AA para texto pequeño (los tokens de marca se quedan algo cortos a 11–13 px) */
+.concep { --text-3: #62626E; --ok-txt: #0B7A55; --warn-txt: #8A5500; --err-txt: #B00D4A; }
+.concep-dark { --text-3: #8A8A98; --ok-txt: var(--ok); --warn-txt: var(--warn); --err-txt: var(--error); }
+#app > div { --acento-texto: color-mix(in srgb, var(--asig) 62%, var(--text)); --focus: var(--asig); --ok-bg: color-mix(in srgb, var(--ok) 12%, transparent); --err-bg: color-mix(in srgb, var(--error) 10%, transparent); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #0B0B0C; }
+body.claro { background: #fff; }
+#app { min-height: 100%; font-family: var(--f-ui); font-size: 13px; line-height: 1.55; }
+#app > div { min-height: 100vh; min-height: 100dvh; }
+#app h1, #app h2, #app h3 { font-family: var(--f-titulo); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.concep-dark ::-webkit-scrollbar { width: 12px; height: 12px; }
+.concep-dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border: 3px solid transparent; background-clip: content-box; border-radius: 10px; }
+
+/* ---------- botones ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: 500 12.5px/1 var(--f-ui); white-space: nowrap; text-decoration: none; transition: background-color var(--dur-1), border-color var(--dur-1), transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2), filter var(--dur-1); }
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn svg { width: 15px; height: 15px; flex: none; }
+.btn--primary { background: var(--asig); border-color: transparent; color: var(--asig-tinta); font-weight: 600; box-shadow: 0 6px 22px -10px var(--asig); }
+.btn--primary:hover { background: var(--asig); filter: brightness(1.06); }
+.btn--ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn--ghost:hover { background: var(--surface); color: var(--text); }
+.btn--danger { color: var(--err-txt); border-color: color-mix(in srgb, var(--error) 40%, transparent); background: transparent; }
+.btn--sm { min-height: 28px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.btn--lg { min-height: 46px; padding: 0 22px; font-size: 14px; border-radius: 12px; }
+.icon-btn { width: 34px; padding: 0; }
+
+/* ---------- barra superior ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border-bottom: 1px solid var(--border); background: var(--glass); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--asig); }
+.top .c-lockup { font-size: 14px; color: var(--text); text-decoration: none; }
+.top .sep { width: 1px; height: 22px; background: var(--border-strong); flex: none; }
+.top .modulo { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.top .modulo b { font: 600 13px var(--f-titulo); letter-spacing: -.01em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .modulo span { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .grow { flex: 1; min-width: 0; }
+.top .acc { display: flex; align-items: center; gap: 8px; }
+.progreso { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); font: 600 13px var(--f-ui); font-variant-numeric: tabular-nums; color: var(--text); }
+
+/* ---------- página ---------- */
+.page { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding: 8px 0 4px; isolation: isolate; }
+.hero h1 { font: 700 clamp(30px, 4.4vw, 46px)/1.05 var(--f-titulo); letter-spacing: -.035em; margin: 10px 0 12px; color: var(--text); max-width: 16ch; text-wrap: balance; }
+.hero p { margin: 0; color: var(--text-2); font: 400 15px/1.6 var(--f-prosa); max-width: 58ch; }
+.hero .halo { position: absolute; inset: -80px auto auto -120px; width: 520px; height: 320px; max-width: 120vw; background: radial-gradient(closest-side, color-mix(in srgb, var(--asig) 28%, transparent), transparent 70%); pointer-events: none; filter: blur(10px); z-index: -1; }
+.eyebrow { font: 600 11px/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--acento-texto); }
+.hero-stats { display: flex; gap: 10px; }
+.stat { min-width: 120px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+.stat .v { font: 600 26px/1 var(--f-titulo); letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat .l { margin-top: 6px; font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; align-items: start; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; overflow: hidden; }
+.card--accent::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--asig); }
+.card h2 { font: 600 17px/1.2 var(--f-titulo); letter-spacing: -.015em; margin: 0 0 4px; color: var(--text); }
+.card .sub { color: var(--text-3); font-size: 12px; margin: 0 0 18px; font-family: var(--f-prosa); line-height: 1.5; }
+.lbl { display: block; font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.reglas { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.reglas li { display: flex; gap: 10px; align-items: baseline; color: var(--text-2); font: 400 13.5px/1.5 var(--f-prosa); }
+.reglas li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--asig); flex: none; transform: translateY(-2px); }
+.check { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text-2); font-size: 12.5px; cursor: pointer; margin-bottom: 18px; }
+.check input { accent-color: var(--asig); width: 16px; height: 16px; margin: 0; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hist { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--text-3); }
+.nota-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); font: 600 11px var(--f-ui); font-variant-numeric: tabular-nums; }
+.nota-chip.ap { color: var(--ok-txt); }
+.nota-chip.su { color: var(--err-txt); }
+.vacio-txt { color: var(--text-3); font: 400 13px/1.55 var(--f-prosa); margin: 0 0 16px; }
+.lista-fallos { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 360px; overflow: auto; }
+.lista-fallos li { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font: 400 13px/1.45 var(--f-prosa); color: var(--text); }
+.lista-fallos li .ok { display: block; margin-top: 4px; color: var(--ok-txt); font-size: 12px; }
+.lista-fallos li .x { float: right; margin-left: 8px; font: 600 11px var(--f-ui); color: var(--err-txt); }
+textarea.copia { width: 100%; min-height: 90px; margin-top: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg); font: 400 11.5px/1.4 var(--f-ui); resize: vertical; }
+.msg { font-size: 12px; color: var(--text-3); }
+
+/* ---------- examen ---------- */
+.examen-page { max-width: 820px; margin: 0 auto; padding: 26px 24px 120px; }
+.q { padding: 22px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 14px; scroll-margin-top: 80px; }
+.q .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11px; color: var(--text-3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .08em; }
+.q .meta .n { color: var(--acento-texto); font-weight: 600; }
+.q h3 { font: 600 17px/1.35 var(--f-titulo); letter-spacing: -.01em; margin: 0 0 14px; color: var(--text); text-wrap: pretty; }
+.opts { display: grid; gap: 8px; }
+.opt { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 400 14px/1.5 var(--f-prosa); cursor: pointer; transition: border-color var(--dur-1), background-color var(--dur-1); }
+.opt:hover { border-color: var(--border-strong); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .l { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border-strong); font: 600 12px var(--f-ui); color: var(--text-2); }
+.opt .t { padding-top: 2px; }
+.opt:has(input:checked) { border-color: var(--asig); background: color-mix(in srgb, var(--asig) 9%, var(--bg)); }
+.opt:has(input:checked) .l { background: var(--asig); border-color: var(--asig); color: var(--asig-tinta); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.q.hecha .opt { cursor: default; }
+.q.hecha .opt.bien { border-color: var(--ok); background: var(--ok-bg); }
+.q.hecha .opt.bien .l { background: var(--ok); border-color: var(--ok); color: #0B0B0C; }
+.q.hecha .opt.mal { border-color: var(--error); background: var(--err-bg); }
+.q.hecha .opt.mal .l { background: var(--error); border-color: var(--error); color: #0B0B0C; }
+.concep .q.hecha .opt.mal .l { color: #fff; }
+.estado { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font: 600 11px var(--f-ui); letter-spacing: 0; text-transform: none; }
+.estado.bien { color: var(--ok-txt); background: var(--ok-bg); }
+.estado.mal { color: var(--err-txt); background: var(--err-bg); }
+.estado.blanco { color: var(--text-2); background: var(--surface-2); }
+.expl { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border-left: 3px solid var(--asig); background: color-mix(in srgb, var(--asig) 6%, transparent); color: var(--text-2); font: 400 13.5px/1.55 var(--f-prosa); }
+.expl b { color: var(--text); font-weight: 600; }
+.barra-fija { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--glass); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.barra-fija .in { max-width: 820px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.barra-fija .aviso { font-size: 12px; color: var(--warn-txt); }
+.puntos { display: flex; gap: 4px; flex-wrap: wrap; }
+.puntos a { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--border); font: 600 10px var(--f-ui); color: var(--text-3); text-decoration: none; }
+.puntos a.r { background: color-mix(in srgb, var(--asig) 16%, transparent); border-color: color-mix(in srgb, var(--asig) 50%, transparent); color: var(--acento-texto); }
+
+/* ---------- resultado ---------- */
+.resultado { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; margin-bottom: 22px; }
+.resultado .big { font: 700 64px/1 var(--f-titulo); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--text); }
+.resultado .big small { font-size: 18px; color: var(--text-3); font-weight: 500; letter-spacing: 0; }
+.resultado .veredicto { font: 600 15px var(--f-titulo); margin-bottom: 8px; }
+.resultado .veredicto.ap { color: var(--ok-txt); }
+.resultado .veredicto.su { color: var(--err-txt); }
+.medidor { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.medidor > div { height: 100%; border-radius: inherit; background: var(--asig); }
+.resumen { margin-top: 10px; color: var(--text-2); font-size: 12.5px; }
+.seccion-t { font: 600 11px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); margin: 26px 0 12px; }
+
+.fade-in { animation: entra var(--dur-3) var(--ease-out) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } .btn, .opt { transition: none; } }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 96px; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .top { gap: 10px; padding: 8px 16px; }
+  .top .c-wordmark, .top .sep { display: none; }
+  .page, .examen-page { padding-left: 16px; padding-right: 16px; }
+  .q, .card { padding: 18px 16px; }
+  .resultado { grid-template-columns: 1fr; gap: 10px; }
+  .resultado .big { font-size: 52px; }
+  .barra-fija { padding-left: 16px; padding-right: 16px; }
+  .puntos { display: none; }
+}
+
+/* ---------- Desarrollo y autocorrección ---------- */
+.q .tipo { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: color-mix(in srgb, var(--asig) 16%, transparent); color: var(--acento-texto); font: 600 10.5px var(--f-ui); letter-spacing: .04em; }
+.q textarea.resp { width: 100%; min-height: 120px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: 400 14px/1.55 var(--f-prosa); resize: vertical; }
+.q textarea.resp::placeholder { color: var(--text-3); opacity: 1; }
+.q textarea.resp:focus { outline: none; border-color: var(--asig); box-shadow: 0 0 0 3px color-mix(in srgb, var(--asig) 25%, transparent); }
+.q textarea.resp[readonly] { background: var(--surface-2); }
+.contador { margin-top: 6px; font-size: 11px; color: var(--text-3); text-align: right; }
+.modelo { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border-left: 3px solid var(--ok); background: var(--ok-bg); color: var(--text-2); font: 400 13.5px/1.55 var(--f-prosa); white-space: pre-line; }
+.modelo b { color: var(--text); }
+.ideas { margin-top: 12px; display: grid; gap: 6px; }
+.ideas .lbl { margin: 0 0 2px; }
+.idea { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 400 13.5px/1.45 var(--f-prosa); cursor: pointer; }
+.idea input { accent-color: var(--asig); width: 16px; height: 16px; margin: 2px 0 0; flex: none; }
+.idea:has(input:checked) { border-color: color-mix(in srgb, var(--ok) 55%, transparent); background: var(--ok-bg); }
+.puntos-dev { margin-top: 8px; font: 600 12px var(--f-ui); color: var(--acento-texto); }
+.pendiente { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--asig) 45%, transparent); background: color-mix(in srgb, var(--asig) 8%, transparent); color: var(--text-2); font: 400 13.5px/1.5 var(--f-prosa); }
+.pendiente b { color: var(--text); }
+.desglose { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+.desglose div { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+.desglose .v { font: 600 17px var(--f-titulo); color: var(--text); font-variant-numeric: tabular-nums; }
+.desglose .l { font-size: 10.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+
+/* Enlazar (SSF): un desplegable por concepto */
+.enl { display: grid; gap: 10px; }
+.enl-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 4px 12px; align-items: center; }
+.enl-c { font: 600 14px/1.4 var(--f-ui); color: var(--text); }
+.enl-sel { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: 400 13.5px/1.4 var(--f-prosa); }
+.enl-sel.bien { border-color: var(--ok); background: var(--ok-bg); }
+.enl-sel.mal { border-color: var(--error); background: var(--err-bg); }
+.enl-ok { grid-column: 2; font: 400 12.5px/1.4 var(--f-prosa); color: var(--text-2); }
+@media (max-width: 600px) { .enl-fila { grid-template-columns: 1fr; } .enl-ok { grid-column: 1; } }
+
+</style>
+<link rel="stylesheet" href="../proamp-creadores.css?v=13">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cg" x1="20" y1="180" x2="180" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF007A"/><stop offset=".5" stop-color="#7A22FF"/><stop offset="1" stop-color="#0052FF"/></linearGradient>
+    <radialGradient id="cf"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#FF2E93" stop-opacity=".9"/><stop offset="1" stop-color="#FF007A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="concep-simbolo" viewBox="16 26 68 194"><g transform="rotate(180 50 110)"><path class="chispa" fill="#D98C5F" d="M44 104 C40 84 50 66 47 44 C46 34 42 22 34 6 C41 13 45 19 47 25 C48 17 48 12 48 7 C54 20 56 32 56 46 C57 66 61 86 57 104 Z"/><path d="M51 100 V78 L48 72 V50" fill="none" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--bg,#fff)"/><g fill="currentColor"><path d="M40 108 C33 103 28 97 25 90 C31 95 36 98 42 101 Z M60 108 C67 103 72 97 75 90 C69 95 64 98 58 101 Z"/><path d="M33 122 L27 118 L28 126 Z M67 122 L73 118 L72 126 Z"/><path d="M45 138 H55 L56 145 L54 147 L56 154 L54 156 L56 163 L54 165 L55 172 H45 L46 165 L44 163 L46 156 L44 154 L46 147 L44 145 Z"/><path d="M36 186 C38 177 44 172 50 172 C56 172 62 177 64 186 L60 181 L58 187 L54 180 L50 186 L46 180 L42 187 L40 181 Z"/></g><circle cx="50" cy="122" r="16" fill="none" stroke="currentColor" stroke-width="5"/><path class="chispa" fill="#D98C5F" d="M50 112 L55 122 L50 133 L45 122 Z"/></g></symbol>
+</svg>
+
+<div id="app"></div>
+<noscript><p style="padding:24px;color:#fff;font-family:sans-serif">Este creador de examen necesita JavaScript activado.</p></noscript>
+<script>
+const CONFIG = {"id":"ssf_ut2","unidades":"UT2","titulo":"Documentación y aplicaciones informáticas de propósito general"};
+</script>
+<script>
+// Banco SSF · Sistemas informáticos UT2 (RA07: documentación y aplicaciones de propósito general).
+// Fuente: EVAGD stacruztf, T1 licencias, T2 software según entornos, T3 documentación y herramientas, guía de documentos y presentación.
+// BANK: tipo test. o[0] es SIEMPRE la correcta (se barajan al mostrar). e: explicación breve con el dato de los apuntes.
+// DESARROLLO: q, modelo (respuesta modelo) e ideas (lo que se marca al autocorregir; el punto se reparte entre ellas).
+const BANK = [
+// ---------- Licencias y software libre ----------
+{t:"Licencias",q:"Cuando «compramos» un programa, ¿qué adquirimos realmente?",o:["Una licencia que fija qué puedes hacer con él","La propiedad del programa y de su código fuente","El derecho a revender el programa a otras personas","Una copia física que no tiene ninguna condición de uso"],e:"No compramos el programa: adquirimos una licencia que fija qué podemos hacer con él."},
+{t:"Licencias",q:"¿Qué afirmación sobre el software libre es correcta?",o:["Puede ser de pago: lo que lo hace libre son las cuatro libertades","Siempre es gratuito, por eso se llama libre","Solo lo pueden usar particulares, nunca empresas","Es cualquier programa que se descarga gratis de Internet"],e:"Gratis ≠ libre. El software libre respeta las 4 libertades de la FSF, cobre o no."},
+{t:"Licencias",q:"¿Qué libertad del software libre permite ejecutar el programa con cualquier propósito, también comercial?",o:["La libertad 0","La libertad 1","La libertad 2","La libertad 3"],e:"Libertad 0: ejecutar con cualquier propósito. 1: estudiar y modificar. 2: redistribuir. 3: mejorar y publicar las mejoras."},
+{t:"Licencias",q:"¿Qué libertad permite redistribuir copias para ayudar a otros?",o:["La libertad 2","La libertad 0","La libertad 1","La libertad 3"],e:"La libertad 2 es la de redistribuir copias."},
+{t:"Licencias",q:"¿Qué dos libertades necesitan acceso al código fuente?",o:["La 1 (estudiar y modificar) y la 3 (mejorar)","La 0 (ejecutar) y la 2 (redistribuir copias)","La 0 (ejecutar) y la 1 (estudiar y modificar)","La 2 (redistribuir) y la 3 (publicar mejoras)"],e:"Para estudiar, modificar y mejorar un programa hace falta su código fuente."},
+{t:"Licencias",q:"¿En qué se centra el término open source frente al de software libre?",o:["En el desarrollo colaborativo y la calidad del software","En la ética y la libertad de los usuarios","En que el programa sea gratuito para todos","En que el código esté cerrado para protegerlo"],e:"Open source: modelo colaborativo y calidad. Software libre: ética y libertad del usuario. Suelen coincidir (Linux, Firefox)."},
+{t:"Licencias",q:"¿Cuál es una ventaja del software libre según los apuntes?",o:["Se puede auditar porque el código es transparente","Siempre tiene la interfaz más pulida del mercado","Incluye siempre soporte oficial gratuito","No necesita ningún conocimiento técnico"],e:"Ventajas: transparencia, coste, independencia del proveedor y personalización. Inconvenientes: interfaz a veces menos pulida, más nivel técnico, soporte comunitario o de pago."},
+{t:"Licencias",q:"¿Qué es el código fuente?",o:["Los archivos legibles por personas que describen el programa","El archivo ejecutable que se instala en el ordenador","La clave de activación que da el fabricante","El documento legal con las condiciones de uso"],e:"Es el conjunto de archivos en C, Java, Python… Si está disponible, no es una «caja negra»."},
+// ---------- Copyleft y permisivas ----------
+{t:"Copyleft y permisivas",q:"Una licencia obliga a que las versiones modificadas que se distribuyan mantengan la misma licencia y su código. Es…",o:["Copyleft fuerte, como la GPL","Permisiva, como la MIT","Propietaria, con un EULA","Dominio público, como CC0"],e:"La GPL es copyleft fuerte: el derivado se publica con GPL y con su código."},
+{t:"Copyleft y permisivas",q:"¿Qué licencia está pensada para librerías y permite enlazarlas desde software cerrado?",o:["LGPL","GPL","CC BY-ND","EULA"],e:"La LGPL es copyleft débil: se puede enlazar desde software privativo; solo los cambios en la librería deben liberarse."},
+{t:"Copyleft y permisivas",q:"En la licencia MPL (Firefox, LibreOffice), ¿dónde está el límite del copyleft?",o:["En el archivo: solo los archivos MPL modificados siguen abiertos","En el programa entero: todo el proyecto debe ser MPL","En la librería: solo se libera al enlazarla","No tiene límite: no es una licencia copyleft"],e:"MPL es copyleft por archivo: se puede combinar con archivos cerrados."},
+{t:"Copyleft y permisivas",q:"¿Puedo usar una librería con licencia MIT en un programa comercial de código cerrado?",o:["Sí, conservando el aviso de copyright y el texto de la licencia","No, porque la MIT obliga a publicar todo el código","Solo si el programa es gratuito para los usuarios","Solo si se pide permiso por escrito al autor"],e:"La MIT es permisiva: permite casi todo, incluso cerrar el código, si se mantiene el aviso de autoría."},
+{t:"Copyleft y permisivas",q:"«Debe conservar el archivo NOTICE e indicar los cambios. Se concede además una licencia de patentes.» ¿Qué licencia es?",o:["Apache 2.0, una licencia permisiva","GPL, una licencia de copyleft fuerte","Un EULA de software propietario","Una licencia Creative Commons BY-SA"],e:"Apache 2.0 es permisiva y añade NOTICE y una cláusula de patentes."},
+{t:"Copyleft y permisivas",q:"¿Qué añade la BSD de 3 cláusulas a la de 2?",o:["Prohíbe usar el nombre de los autores para promocionar los derivados","Obliga a publicar el código de los programas derivados","Prohíbe vender el programa o sus versiones modificadas","Obliga a pagar una cuota por cada copia distribuida"],e:"La BSD es permisiva; la de 3 cláusulas impide usar el nombre de los autores en la promoción sin permiso."},
+{t:"Copyleft y permisivas",q:"¿Qué es el copyleft?",o:["Usar los derechos de autor para que los derivados sigan siendo libres","Renunciar a todos los derechos de autor sobre una obra","Una licencia concreta que prohíbe vender el software","Un tipo de software gratuito pero con el código cerrado"],e:"Es un mecanismo, no una licencia concreta, y no equivale a dominio público ni a «no comercial»."},
+{t:"Copyleft y permisivas",q:"¿Permite la GPL vender el software?",o:["Sí: el copyleft no significa «no comercial»","No: la GPL prohíbe cualquier uso comercial","Solo si se trata de la versión 3 de la GPL","Solo si el comprador renuncia a recibir el código"],e:"La GPL y CC BY-SA permiten el uso comercial."},
+{t:"Copyleft y permisivas",q:"¿Qué licencia tiene el núcleo Linux?",o:["GPL v2, copyleft fuerte","MIT, permisiva","MPL 2.0, copyleft por archivo","Propietaria, con un EULA"],e:"Núcleo Linux: GPL v2."},
+// ---------- Propietario y otras modalidades ----------
+{t:"Propietario y otras",q:"«El usuario no podrá modificar, descompilar ni realizar ingeniería inversa del producto.» ¿Qué tipo de licencia es?",o:["Propietaria (EULA)","Permisiva (MIT)","Copyleft fuerte (GPL)","Dominio público (CC0)"],e:"En el software propietario, la licencia de usuario final (EULA) restringe el uso."},
+{t:"Propietario y otras",q:"¿Qué describe la palabra freeware?",o:["Que es gratis de usar, aunque normalmente con licencia propietaria","Que respeta las cuatro libertades del software libre","Que se prueba gratis un tiempo y luego se paga","Que el autor ha renunciado a todos sus derechos"],e:"Freeware habla del precio, no de la licencia: Google Chrome es gratis, pero no se puede estudiar ni modificar."},
+{t:"Propietario y otras",q:"Un programa se puede probar gratis un tiempo o con funciones limitadas y después hay que pagar. Es…",o:["Shareware","Freeware","Software libre","Dominio público"],e:"Shareware o versión de prueba. Ejemplo: WinRAR."},
+{t:"Propietario y otras",q:"¿Es lo mismo freeware que software libre?",o:["No: el freeware es gratis pero cerrado","Sí: los dos son gratuitos y se pueden modificar","Sí: los dos tienen siempre el código fuente público","No: el freeware es de pago y el software libre es gratis"],e:"El freeware no se puede estudiar ni modificar."},
+{t:"Propietario y otras",q:"¿Qué es una obra de dominio público?",o:["La que ya no tiene derechos patrimoniales","La que se puede usar gratis, pero sin modificarla","La que publica un organismo público en su web","La que tiene licencia Creative Commons no comercial"],e:"En España, aun así, los derechos morales del autor son irrenunciables."},
+{t:"Propietario y otras",q:"¿Para qué están pensadas las licencias Creative Commons?",o:["Para contenidos: textos, imágenes, documentación","Para el código fuente de los programas","Para los sistemas operativos libres","Para las licencias de empresa por volumen"],e:"CC no se recomienda para código (se usa GPL, MIT, Apache…), pero sí para la documentación."},
+{t:"Propietario y otras",q:"Según su licencia, ¿qué es Google Chrome?",o:["Freeware con condiciones propias de Google","Software libre con licencia BSD","Shareware que se paga tras la prueba","Software de dominio público"],e:"Chromium es BSD; Chrome se distribuye con condiciones propias de Google."},
+{t:"Propietario y otras",q:"El código de VS Code (Code-OSS) es MIT, pero la descarga de Microsoft tiene condiciones propias. ¿Qué enseña esto?",o:["Que para clasificar hay que saber qué versión o distribución se analiza","Que VS Code es software propietario en todas sus versiones","Que la licencia MIT no permite distribuir el programa","Que un programa solo puede tener una licencia a la vez"],e:"VSCodium distribuye el mismo código sin los añadidos de Microsoft."},
+// ---------- Creative Commons ----------
+{t:"Creative Commons",q:"¿Qué elemento está en todas las licencias Creative Commons salvo CC0?",o:["BY, reconocimiento de la autoría","SA, compartir igual","NC, no comercial","ND, sin obras derivadas"],e:"BY obliga a citar al autor, enlazar la licencia e indicar los cambios."},
+{t:"Creative Commons",q:"¿Qué elemento de Creative Commons es el copyleft de CC?",o:["SA, compartir igual","BY, reconocimiento","NC, no comercial","ND, sin obras derivadas"],e:"SA: las obras derivadas se publican con la misma licencia. Ej.: Wikipedia (CC BY-SA)."},
+{t:"Creative Commons",q:"¿Qué prohíbe el elemento ND?",o:["Modificar la obra: se usa tal cual","Usarla con fines comerciales","Copiarla y compartirla con otros","Citar el nombre del autor"],e:"ND (sin obras derivadas): no traducir, recortar ni remezclar."},
+{t:"Creative Commons",q:"¿Cuál es la licencia Creative Commons más restrictiva?",o:["CC BY-NC-ND","CC BY-SA","CC BY","CC0"],e:"Reconocer, no comercial y sin modificar."},
+{t:"Creative Commons",q:"Publicas tus apuntes y quieres que cualquiera los use y mejore, pero que las mejoras sigan siendo libres. ¿Qué licencia eliges?",o:["CC BY-SA","CC BY-ND","CC BY-NC-ND","CC0"],e:"BY-SA permite modificar y comerciar, y obliga a mantener la licencia en los derivados."},
+{t:"Creative Commons",q:"Un fotógrafo deja usar sus fotos en blogs personales, pero no en anuncios ni retocadas. ¿Qué licencia encaja?",o:["CC BY-NC-ND","CC BY-SA","CC BY","CC0"],e:"NC prohíbe el uso comercial y ND, las modificaciones."},
+{t:"Creative Commons",q:"Quieres que tu icono se pueda usar para lo que sea, sin ninguna condición. ¿Qué eliges?",o:["CC0, dedicación al dominio público","CC BY, reconocimiento","CC BY-SA, compartir igual","CC BY-NC, no comercial"],e:"CC0: el autor renuncia a todos los derechos que la ley le permite."},
+{t:"Creative Commons",q:"¿Es libre una licencia con el elemento NC?",o:["No: lo libre exige permitir cualquier uso, también el comercial","Sí: cualquier licencia Creative Commons es libre","Sí: siempre que se reconozca la autoría","No: porque prohíbe copiar y compartir la obra"],e:"La libertad 0 incluye el uso comercial."},
+{t:"Creative Commons",q:"¿El copyleft es lo contrario del copyright?",o:["No: se apoya en el copyright para imponer compartir igual","Sí: el copyleft elimina los derechos de autor","Sí: el copyleft convierte la obra en dominio público","No: son dos nombres de la misma licencia"],e:"Sin derechos de autor no se podría imponer la condición de compartir igual."},
+{t:"Creative Commons",q:"¿Con qué licencia se publican los textos de Wikipedia?",o:["CC BY-SA 4.0","CC BY-NC-ND","GPL v3","Dominio público"],e:"Wikipedia: CC BY-SA, copyleft para contenidos."},
+// ---------- Dónde ver la licencia ----------
+{t:"Dónde ver la licencia",q:"¿En qué archivo de un repositorio se mira la licencia?",o:["LICENSE o COPYING","README o CHANGELOG","INSTALL o MAKEFILE","CONFIG o SETTINGS"],e:"También en Ayuda → Acerca de, la web oficial o los listados de la FSF y la OSI."},
+{t:"Dónde ver la licencia",q:"¿Qué se escribe en la barra de Firefox para ver su licencia?",o:["about:license","about:config","about:support","about:privacy"],e:"Firefox tiene licencia MPL 2.0."},
+{t:"Dónde ver la licencia",q:"En Linux Mint, ¿dónde guarda cada paquete instalado su licencia?",o:["/usr/share/doc/<paquete>/copyright","/etc/<paquete>/license.txt","/home/<usuario>/licencias","/var/log/<paquete>/copyright"],e:"Se puede abrir sin permisos de administrador."},
+// ---------- Modalidades comerciales ----------
+{t:"Modalidades comerciales",q:"Un compañero quiere pasar a su portátil nuevo el Windows que venía con el viejo. La licencia es OEM. ¿Puede?",o:["No: la licencia OEM queda ligada al equipo original","Sí: cualquier licencia de Windows se puede trasladar","Sí: basta con desinstalarla del equipo antiguo","No: porque las licencias OEM caducan cada año"],e:"Con una licencia retail sí podría trasladarla."},
+{t:"Modalidades comerciales",q:"¿Qué licencia se compra por separado y se puede trasladar a otro equipo?",o:["Retail","OEM","Por volumen","Educativa"],e:"Retail (caja o descarga): se desinstala del anterior y se instala en el nuevo."},
+{t:"Modalidades comerciales",q:"Microsoft 365 deja de funcionar si dejas de pagar cada mes. ¿Qué modalidad es?",o:["Suscripción","Perpetua","OEM","Retail"],e:"La suscripción se paga cada mes o año e incluye actualizaciones."},
+{t:"Modalidades comerciales",q:"Pago único y uso indefinido de la versión comprada. ¿Qué modalidad es?",o:["Perpetua","Suscripción","Shareware","Por volumen"],e:"Ejemplo: Office LTSC 2024."},
+{t:"Modalidades comerciales",q:"Un centro educativo gestiona muchas instalaciones de forma centralizada. ¿Qué licencia usa?",o:["Por volumen","OEM","Retail","Shareware"],e:"Claves de volumen, servidores de activación o cuentas de organización."},
+{t:"Modalidades comerciales",q:"¿Qué hay que comprobar en una licencia educativa?",o:["Sus condiciones, por ejemplo si permite uso comercial","Que el programa sea software libre","Que se pueda instalar en cualquier número de equipos","Que no caduque nunca"],e:"Las condiciones dependen de cada producto: hay que leerlas."},
+// ---------- Requisitos y clasificación ----------
+{t:"Requisitos y clasificación",q:"¿Qué diferencia hay entre requisitos mínimos y recomendados?",o:["Mínimos: para que arranque; recomendados: para trabajar con fluidez","Mínimos: para Linux; recomendados: para Windows","Mínimos: los del hardware; recomendados: los del software","No hay diferencia: son dos nombres de lo mismo"],e:"Se mira sistema y arquitectura, RAM, disco, gráfica, dependencias y permisos."},
+{t:"Requisitos y clasificación",q:"Otros programas o librerías que deben estar instalados para que funcione un programa se llaman…",o:["Dependencias","Requisitos recomendados","Controladores","Utilidades"],e:"Por ejemplo, un entorno de ejecución."},
+{t:"Requisitos y clasificación",q:"Los drivers y el firmware UEFI/BIOS son software…",o:["De sistema","De aplicación","De programación","Utilidad"],e:"El software de sistema gestiona el hardware y sirve de base al resto."},
+{t:"Requisitos y clasificación",q:"¿A qué categoría pertenece un compresor de archivos o un antivirus?",o:["A las utilidades","Al software de sistema","Al software de aplicación","Al software de programación"],e:"Utilidades: mantenimiento y apoyo (compresión, seguridad, monitorización)."},
+{t:"Requisitos y clasificación",q:"VS Code, un compilador y Git son software…",o:["De programación","De aplicación","De sistema","Utilidad"],e:"Sirven para crear otros programas."},
+{t:"Requisitos y clasificación",q:"Firefox, LibreOffice y VLC son software…",o:["De aplicación","De sistema","De programación","Utilidad"],e:"Resuelven tareas del usuario."},
+// ---------- On-premise y SaaS ----------
+{t:"On-premise y SaaS",q:"¿Qué es el modelo on-premise?",o:["Software instalado en los equipos de la empresa y mantenido por ella","Software que se usa en el navegador y mantiene el proveedor","Software que se paga por cada operación realizada","Software que solo funciona en teléfonos móviles"],e:"On-premise = «comprar una casa»: normalmente licencia perpetua más mantenimiento."},
+{t:"On-premise y SaaS",q:"¿Qué es SaaS?",o:["Software del proveedor que se usa desde el navegador","Software instalado en el servidor propio de la empresa","Software libre que se descarga y se compila a mano","Software preinstalado en un ordenador nuevo"],e:"SaaS = «alojarse en un hotel». Ej.: Google Docs, Gmail."},
+{t:"On-premise y SaaS",q:"¿Cuál es la ventaja principal de las herramientas web?",o:["Acceder desde cualquier sitio y colaborar","La potencia y el trabajo sin conexión","La inmediatez de los avisos y aprobaciones","Que no necesitan conexión a Internet"],e:"Escritorio: potencia y sin conexión. Web: acceso y colaboración. Móvil: inmediatez."},
+{t:"On-premise y SaaS",q:"¿Por qué el SCADA de una fábrica suele ser on-premise?",o:["Porque la producción no puede depender de Internet ni de un proveedor","Porque es más barato que cualquier servicio en la nube","Porque las licencias SaaS no permiten uso industrial","Porque así lo pueden usar desde casa los operarios"],e:"Si cae Internet, la planta debe seguir funcionando."},
+// ---------- Elegir software ----------
+{t:"Elegir software",q:"Una gestoría maneja nóminas con datos personales. ¿Qué criterio pesa más al elegir dónde guardarlas?",o:["El de datos: confidencialidad y protección de datos","El de usuarios: cuántas personas lo usarán","El de coste: la opción más barata posible","El de soporte: quién lo actualizará"],e:"Criterios: tareas, usuarios, datos, conectividad, compatibilidad, licencia y coste, soporte."},
+{t:"Elegir software",q:"«¿Debe funcionar sin Internet?» ¿A qué criterio corresponde esta pregunta?",o:["Conectividad","Compatibilidad","Usuarios","Soporte"],e:"Ejemplo: el TPV de una tienda debe poder cobrar si se cae Internet."},
+{t:"Elegir software",q:"Al proponer software para una empresa, ¿qué debe acompañar a cada programa?",o:["Al menos un criterio que lo justifique","El programa más famoso y con mejores comentarios","Siempre una alternativa de software libre","El precio de la licencia en cada país"],e:"Elegir software no es elegir «el más famoso»: se justifica con criterios."},
+{t:"Elegir software",q:"En una tienda, ¿qué es el front-office?",o:["La caja o TPV, que debe ser rápida y robusta","La gestión de pedidos desde la oficina central","La página web de la tienda online","El almacén donde se guarda la mercancía"],e:"El back-office (gestión) suele ser web para consultar desde cualquier sede."},
+{t:"Elegir software",q:"¿Qué es un LMS?",o:["Un aula virtual, como Moodle o EVAGD","Un programa de gestión de nóminas","Un sistema operativo para servidores","Un protocolo para transferir archivos"],e:"Learning Management System: Moodle, Google Classroom, Canvas."},
+{t:"Elegir software",q:"En una empresa de desarrollo, ¿qué papel tiene GitHub o GitLab?",o:["El almacén compartido donde se guarda y comparte el código","El taller donde se compila y prueba el código","El busca que avisa de los errores críticos","El editor donde se escribe el código"],e:"Escritorio = taller (IDE), web = almacén (GitHub), móvil = busca (alertas, 2FA)."},
+{t:"Elegir software",q:"¿Por qué el software de diseño como GIMP o DaVinci Resolve suele ser de escritorio?",o:["Porque aprovecha toda la potencia del procesador y la gráfica","Porque permite que varias personas editen a la vez","Porque es el único que funciona en el móvil","Porque siempre es software libre"],e:"Figma y Canva (web) se usan para el diseño colaborativo."},
+// ---------- Automatización ----------
+{t:"Automatización",q:"¿Cómo se conectan entre sí las aplicaciones en las automatizaciones?",o:["Mediante API","Mediante FTP","Mediante correo SMTP","Mediante archivos ZIP"],e:"Una API permite a un programa usar los datos o funciones de otro."},
+{t:"Automatización",q:"En una automatización de Make, ¿qué es el trigger o disparador?",o:["El evento que la inicia, como una fila nueva en una hoja","Lo que se hace después, como añadir una fila","El precio de cada operación ejecutada","La cuenta de Google que se conecta"],e:"Disparador → acción. En Make: Watch New Rows → Add a Row."},
+{t:"Automatización",q:"¿Qué herramienta no-code es open source y se puede alojar en un servidor propio?",o:["n8n","Zapier","Make","Canva"],e:"n8n self-hosted es gratis, con ejecuciones ilimitadas y control total de los datos."},
+{t:"Automatización",q:"¿Cómo cobra Make?",o:["Por operación: cada módulo o paso que se activa","Por tarea completada con éxito","Por ejecución completa del flujo","Por número de usuarios de la empresa"],e:"Zapier cobra por tarea; n8n Cloud, por ejecución completa."},
+{t:"Automatización",q:"¿Qué herramienta no-code está pensada para principiantes y flujos lineales sencillos?",o:["Zapier","n8n","SCADA","Git"],e:"Zapier tiene una curva de aprendizaje casi inmediata."},
+// ---------- Tipos de documentación ----------
+{t:"Tipos de documentación",q:"¿Qué documento explica cómo usar un programa con lenguaje claro, capturas, pasos y advertencias?",o:["El manual de usuario","El informe técnico","La documentación de API","El changelog"],e:"Se hace con Google Docs, LibreOffice Writer o Word."},
+{t:"Tipos de documentación",q:"Un README.md con requisitos, comandos y solución de errores para poner en marcha un sistema es…",o:["Una guía de instalación","Un manual de usuario","Un informe técnico","Un diagrama UML"],e:"Las guías de instalación se escriben en Markdown o en wikis."},
+{t:"Tipos de documentación",q:"La memoria final de un proyecto de DAM, con portada, índice, desarrollo y conclusiones, es…",o:["Un informe técnico","Un manual de usuario","Una guía de instalación","Una documentación de API"],e:"El informe técnico comunica formalmente un análisis o un proyecto."},
+{t:"Tipos de documentación",q:"Endpoints, ejemplos JSON y códigos de error. ¿Qué documentación es?",o:["Documentación de API","Manual de usuario","Guía de instalación","Notas de versión"],e:"Explica a otros desarrolladores cómo usar un servicio."},
+{t:"Tipos de documentación",q:"¿Cómo se llama el registro de cambios, nuevas funciones y errores corregidos en cada versión?",o:["Notas de versión o changelog","Manual de administración","Base de conocimiento","Historia de usuario"],e:"Forma parte de la documentación interna."},
+{t:"Tipos de documentación",q:"¿A quién va dirigida la documentación interna?",o:["Al equipo de desarrollo y sistemas","A los usuarios finales del programa","A los clientes que compran el producto","A los administradores de otras empresas"],e:"La externa va dirigida a usuarios y administradores finales."},
+{t:"Tipos de documentación",q:"¿Cuál de estos documentos es documentación externa?",o:["La guía de resolución de problemas","El documento de arquitectura del sistema","Los comentarios del código fuente","El diccionario de datos de la base"],e:"Externa: instalación, manual de usuario, troubleshooting, administración y FAQ."},
+{t:"Tipos de documentación",q:"Explicaciones incrustadas en el código y generadas con Javadoc o Doxygen son…",o:["Documentación interna","Un manual de usuario","Una guía de instalación","Preguntas frecuentes"],e:"Aclaran lógica compleja al equipo de desarrollo."},
+{t:"Historias de usuario",q:"Completa la plantilla de una historia de usuario: «Como […], quiero […], para […]».",o:["Tipo de usuario, acción o funcionalidad, beneficio que obtiene","Programador, lenguaje de programación, fecha de entrega","Cliente, precio del producto, forma de pago","Empresa, servidor que usa, base de datos"],e:"Ej.: Como cliente, quiero guardar productos en favoritos, para comprarlos más tarde."},
+{t:"Historias de usuario",q:"En las 3 C de las historias de usuario, ¿qué es la Confirmación?",o:["Los criterios de aceptación","La tarjeta física o digital donde se escribe","La conversación entre clientes y desarrolladores","La firma del contrato con el cliente"],e:"Card (tarjeta), Conversation (conversación) y Confirmation (criterios de aceptación)."},
+// ---------- Elaborar documentos ----------
+{t:"Elaborar documentos",q:"Según la guía de la profesora, ¿qué debe llevar la portada de un informe?",o:["Título, autores, fecha y módulo y curso","Solo el título y una imagen grande","El índice y la introducción del trabajo","La bibliografía y las conclusiones"],e:"Estructura: portada, índice, introducción, cuerpo, conclusiones y bibliografía."},
+{t:"Elaborar documentos",q:"¿Qué tamaño de letra recomienda la guía para el cuerpo del texto?",o:["Entre 11 y 12 puntos","Entre 8 y 9 puntos","Entre 14 y 16 puntos","El que mejor quede en cada página"],e:"Letra sobria (Arial, Calibri, Times) y no más de dos tipos."},
+{t:"Elaborar documentos",q:"¿Cómo se debe resaltar un texto importante según la guía?",o:["Con negrita, no con mayúsculas","Escribiéndolo todo en MAYÚSCULAS","Con un color llamativo de fondo","Con un tipo de letra decorativo"],e:"Las mayúsculas dan sensación de GRITAR y rompen la legibilidad."},
+{t:"Elaborar documentos",q:"¿Qué interlineado y márgenes recomienda la guía?",o:["Interlineado 1,5 y márgenes de unos 2,5 cm","Interlineado 1 y márgenes de 1 cm","Interlineado doble y márgenes de 5 cm","Interlineado libre y sin márgenes fijos"],e:"Uniformes en todo el documento."},
+{t:"Elaborar documentos",q:"¿Qué hace falta para que el índice se genere y se actualice solo?",o:["Aplicar estilos de título (Título 1, Título 2…)","Escribir los títulos en negrita y más grandes","Numerar las páginas a mano","Poner cada sección en una página nueva"],e:"Los estilos definen tipografía, tamaño e interlineado de forma uniforme."},
+{t:"Elaborar documentos",q:"¿Cómo se deben presentar las capturas de pantalla en un informe?",o:["Nítidas, del mismo tamaño, con descripción y la zona clave señalada","Lo más grandes posible y sin texto que las acompañe","Con toda la pantalla para que se vea todo","Recortadas al azar para que ocupen menos"],e:"Conviene que aparezca algo que identifique al alumno (usuario, fecha y hora)."},
+{t:"Elaborar documentos",q:"¿Cómo se referencian las imágenes y gráficos en el texto?",o:["Con número y título: «Figura 1: …»","Con el nombre del archivo de la imagen","Con una flecha que apunte a la imagen","No hace falta referenciarlos"],e:"Solo se usan cuando aportan valor."},
+// ---------- Ofimática y Drive ----------
+{t:"Ofimática y Drive",q:"¿Cómo se proponen cambios en Google Docs sin borrar el original?",o:["Con el modo Sugerencias","Con Archivo → Hacer una copia","Con el historial de versiones","Exportando el documento a PDF"],e:"En LibreOffice Writer: Editar → Seguimiento de cambios."},
+{t:"Ofimática y Drive",q:"¿Para qué se exporta un documento a PDF?",o:["Para que se vea igual en cualquier equipo","Para poder editarlo con más facilidad","Para que ocupe siempre menos espacio","Para que otros puedan comentarlo"],e:"Docs: Archivo → Descargar → PDF. Writer: Archivo → Exportar a PDF."},
+{t:"Ofimática y Drive",q:"¿Qué gráfico se usa para ver cómo evoluciona la latencia de un servidor hora a hora?",o:["De línea","Circular","De barras","De dispersión"],e:"Barras: comparar categorías. Circular: porcentajes. Dispersión: relación entre dos valores."},
+{t:"Ofimática y Drive",q:"¿Qué gráfico se usa para mostrar porcentajes de un total con pocas categorías?",o:["Circular","De línea","De dispersión","De barras apiladas en el tiempo"],e:"El circular muestra el reparto de un total."},
+{t:"Ofimática y Drive",q:"Un dato de latencia es mucho más alto que el resto. ¿Qué haces?",o:["Lo mantienes y solo lo excluyes con una regla objetiva","Lo borras porque estropea el gráfico","Lo cambias por la media del resto de datos","Lo dejas en blanco sin explicar nada"],e:"Un valor alto puede ser la incidencia. Se marca con Estado y Observación, no se borra."},
+{t:"Ofimática y Drive",q:"¿Cómo se evitan errores al escribir el estado de una tarea en una hoja de cálculo?",o:["Con una lista desplegable","Inmovilizando la primera fila","Con un gráfico de barras","Protegiendo la hoja con contraseña"],e:"Sheets: Datos → Validación de datos. Calc: Datos → Validez → Lista."},
+{t:"Ofimática y Drive",q:"Te pasan un archivo de Drive en modo «Solo ver». ¿Cómo puedes editarlo?",o:["Con Archivo → Hacer una copia","Pulsando el botón Resolver","Pidiéndolo en un comentario sin @","Descargándolo como PDF"],e:"La copia es tuya: la puedes editar y compartir."},
+{t:"Ofimática y Drive",q:"¿Qué rol de Drive le das a un compañero que solo debe poder preguntarte cosas sobre tu hoja?",o:["Comentarista","Lector","Editor","Propietario"],e:"Lector: solo ver. Comentarista: ver y comentar. Editor: modificar."},
+{t:"Ofimática y Drive",q:"¿Cómo avisas a un compañero dentro de un documento de Drive?",o:["Con un comentario que lleve @ y su correo","Cambiando el color del texto","Con el modo Sugerencias activado","Renombrando el archivo con su nombre"],e:"Recibe un aviso por email y responde en el mismo hilo."},
+// ---------- WordPress ----------
+{t:"WordPress",q:"¿Qué diferencia hay entre WordPress.com y WordPress.org?",o:["WordPress.com te aloja el sitio; .org se instala en tu servidor","WordPress.com es de pago y WordPress.org es gratuito","WordPress.com es para móviles y .org para ordenadores","Son el mismo servicio con dos direcciones distintas"],e:"En el plan gratuito de .com no hay plugins, temas premium ni CSS propio."},
+{t:"WordPress",q:"En WordPress, ¿qué es la imagen destacada?",o:["La portada de la entrada en los listados y al compartirla","La primera imagen que aparece dentro del texto","El logotipo que se ve en la cabecera del sitio","La imagen de fondo de todas las páginas"],e:"Se pone en el panel derecho, pestaña Entrada."},
+{t:"WordPress",q:"En WordPress, ¿qué ocurre al cambiar una plantilla?",o:["Cambian todas las páginas que usan esa plantilla","Solo cambia la entrada que estabas editando","Se borran las entradas publicadas","No cambia nada hasta comprar un plan"],e:"Las plantillas controlan la estructura de cada tipo de página."},
+{t:"WordPress",q:"¿Qué tipo de tema hace falta para usar el editor del sitio de WordPress?",o:["Un tema de bloques","Un tema premium de pago","Cualquier tema antiguo","Un tema con CSS personalizado"],e:"Los Twenty Twenty-… más recientes son temas de bloques."},
+{t:"WordPress",q:"¿Qué pasa con las imágenes al pegar en WordPress un texto escrito en Markdown?",o:["Hay que añadirlas desde WordPress","Se suben solas con el texto","Se convierten en enlaces de texto","Aparecen como imagen destacada"],e:"Markdown es ideal para escribir; WordPress, para presentar."},
+// ---------- Markdown ----------
+{t:"Markdown",q:"¿Qué es Markdown?",o:["Un lenguaje de marcado ligero en texto plano","Un programa de Microsoft para escribir documentos","Un lenguaje de programación para crear webs","Un formato de imagen comprimida"],e:"Es el estándar de hecho de la documentación técnica (README.md, wikis)."},
+{t:"Markdown",q:"¿Cómo se escribe un título de nivel 2 en Markdown?",o:["## Título","**Título**","2. Título","<h2 Título"],e:"# H1, ## H2, ### H3, siempre con un espacio después."},
+{t:"Markdown",q:"¿Cómo se escribe un texto en negrita en Markdown?",o:["**negrita**","*negrita*","~~negrita~~","`negrita`"],e:"*cursiva*, ***las dos***, ~~tachado~~, `código`."},
+{t:"Markdown",q:"¿Cómo se escribe un enlace en Markdown?",o:["[texto](https://url)","(texto)[https://url]","<texto>(https://url)","![texto](https://url)"],e:"Con ! delante es una imagen."},
+{t:"Markdown",q:"¿Cómo se inserta una imagen en Markdown?",o:["![texto alternativo](img/foto.png)","[texto alternativo](img/foto.png)","#imagen(img/foto.png)","{img/foto.png}"],e:"Las imágenes van en una carpeta img/ junto al .md, con ruta relativa."},
+{t:"Markdown",q:"En una tabla Markdown, ¿qué hace :-: en la fila separadora?",o:["Centra la columna","Alinea la columna a la derecha","Convierte la columna en negrita","Oculta la columna"],e:":-- izquierda, --: derecha, :-: centrado."},
+{t:"Markdown",q:"¿Cómo se marca un comando como código en línea en Markdown?",o:["Entre acentos graves: `ls -l`","Entre comillas: \"ls -l\"","Entre almohadillas: #ls -l#","Entre corchetes: [ls -l]"],e:"Se muestra con fuente monoespaciada."},
+{t:"Markdown",q:"¿Qué atajo abre la vista previa de un .md en VS Code?",o:["Ctrl + Shift + V","Ctrl + Shift + P","Ctrl + Alt + M","Ctrl + P"],e:"Ctrl + K y luego V la abre al lado del editor."},
+{t:"Markdown",q:"Envías un .md cuyas imágenes están en la carpeta img/. ¿Qué tienes que hacer para que se vean?",o:["Comprimir y enviar la carpeta completa","Enviar solo el archivo .md","Pegar las imágenes en el correo aparte","Cambiar la extensión a .html"],e:"Si envías solo el .md, las imágenes no se verán."},
+// ---------- Correo ----------
+{t:"Correo",q:"¿Qué protocolo se usa para enviar correo?",o:["SMTP","IMAP","POP3","SFTP"],e:"SMTP: del cliente al servidor y entre servidores."},
+{t:"Correo",q:"¿Por qué se recomienda IMAP frente a POP3?",o:["Porque sincroniza el correo en todos los dispositivos","Porque descarga el correo y lo borra del servidor","Porque es el protocolo que se usa para enviar","Porque no necesita usuario ni contraseña"],e:"POP3 descarga a un dispositivo y no sincroniza."},
+{t:"Correo",q:"Configuras el correo en el móvil. ¿Qué protocolo pones en el servidor de salida?",o:["SMTP","IMAP","POP3","FTP"],e:"Salida: SMTP. Entrada: IMAP."},
+{t:"Correo",q:"¿Qué servidor y puerto de entrada usa Gmail con IMAP?",o:["imap.gmail.com, puerto 993 con SSL/TLS","smtp.gmail.com, puerto 465 con SSL/TLS","imap.gmail.com, puerto 21 sin cifrar","pop.gmail.com, puerto 22 con SSH"],e:"Salida: smtp.gmail.com, 465, SSL/TLS."},
+{t:"Correo",q:"Al añadir Gmail en Thunderbird, ¿qué guarda Thunderbird?",o:["Un token de acceso OAuth2, no tu contraseña","Tu contraseña de Google en texto plano","Una copia de tu cuenta de Google entera","Nada: hay que iniciar sesión cada vez"],e:"La contraseña se escribe en la ventana de Google."},
+{t:"Correo",q:"Escribes a 30 familias que no se conocen entre sí. ¿Dónde pones sus direcciones?",o:["En CCO","En Para","En CC","En el asunto"],e:"Una dirección de correo es un dato personal: CCO evita revelarla a los demás."},
+{t:"Correo",q:"Envías el informe al cliente y quieres que tu responsable sepa que lo has enviado.",o:["Cliente en Para y responsable en CC","Cliente en CC y responsable en Para","Los dos en CCO","Cliente en CCO y responsable en Para"],e:"Para: de quien se espera acción. CC: quien debe estar informado."},
+{t:"Correo",q:"Si pulsas «Responder a todos», ¿a quién le llega la respuesta?",o:["Al remitente y a los de Para y CC","Solo al remitente del mensaje","A todos, incluidos los que estaban en CCO","Solo a los que estaban en CC"],e:"Los de CCO no se ven, así que no reciben la respuesta."},
+{t:"Correo",q:"Tu responsable pregunta a 8 personas quién puede cubrir la guardia del sábado y tú puedes. ¿Qué haces?",o:["Responder solo a tu responsable","Responder a todos","Reenviar el correo al departamento","Responder poniendo a todos en CCO"],e:"Los otros 7 no necesitan tu respuesta."},
+{t:"Correo",q:"Te piden que reenvíes a otro departamento un correo con un presupuesto confidencial. ¿Qué haces?",o:["No lo reenvías sin autorización","Lo reenvías tal cual con los adjuntos","Lo reenvías poniendo al compañero en CCO","Lo reenvías quitando solo el asunto"],e:"Antes de reenviar hay que revisar si tiene datos que no se deben compartir."},
+{t:"Correo",q:"¿Qué parte de un correo profesional deja claro qué se espera que haga el destinatario?",o:["La llamada a la acción","El asunto del mensaje","La firma del remitente","El saludo inicial"],e:"Estructura: asunto, saludo, cuerpo, llamada a la acción, despedida y firma."},
+{t:"Correo",q:"¿Cuál de estos es un buen asunto de correo profesional?",o:["Incidencia en el servidor web – 25/11","Hola, te escribo por una cosa","URGENTE!!! LEER YA MISMO","Te reenvío esto que me llegó"],e:"El asunto debe ser claro, breve y concreto."},
+{t:"Correo",q:"¿Qué debe llevar la firma de un correo profesional?",o:["Nombre y apellidos, cargo, empresa o centro y contacto","Solo el nombre de pila","Una frase motivadora y emojis","La contraseña de la cuenta para confirmar"],e:"Nombre, cargo o ciclo, empresa o centro y datos de contacto."},
+{t:"Correo",q:"¿Qué no se debe enviar nunca por correo electrónico?",o:["Contraseñas","Adjuntos en PDF","Enlaces a documentos de Drive","Informes de incidencias"],e:"También hay que desconfiar de enlaces y adjuntos inesperados (phishing)."},
+{t:"Correo",q:"¿Qué es el phishing?",o:["Mensajes falsos que buscan robar datos o dinero","Un filtro que separa el correo no deseado","Un protocolo seguro para enviar correo","Una forma de reenviar correos a muchos destinatarios"],e:"Hay que comprobar la dirección real del remitente y su dominio."},
+{t:"Correo",q:"¿Qué ventaja tiene un cliente de escritorio como Thunderbird frente al webmail?",o:["Trabajar sin conexión y reunir varias cuentas","Que no hay que instalar nada","Que siempre es más rápido para enviar","Que no necesita configurar ningún servidor"],e:"También ofrece carpetas, filtros, reglas y copias locales."},
+// ---------- Mensajería ----------
+{t:"Mensajería",q:"En el chat del equipo, ¿qué está mal en enviar un «hola» suelto?",o:["Que hay que escribir ya la petición completa","Que hay que saludar siempre por correo","Que el saludo debe ir en mayúsculas","Que hay que esperar a que te saluden primero"],e:"Netiqueta: petición completa, respuestas en hilos, pocas menciones."},
+{t:"Mensajería",q:"¿Dónde se responde en un canal de Slack o Teams para no ensuciarlo?",o:["En hilos","En un canal nuevo cada vez","Por mensaje privado a todos","En el canal #general"],e:"Canales por tema (#dev, #bugs…) y respuestas en hilos."},
+{t:"Mensajería",q:"¿Para qué se debe usar la mensajería instantánea en el trabajo?",o:["Para dudas rápidas y avisos operativos","Para enviar contratos y documentos oficiales","Para tomar las decisiones más complejas","Para todo, porque sustituye al correo"],e:"Las reuniones, para decisiones complejas o debates largos."},
+{t:"Mensajería",q:"¿Qué herramienta de mensajería se asocia al desarrollo de software?",o:["Slack","WhatsApp","Telegram","Gmail"],e:"Teams y Google Chat (empresas), Discord (comunidades)."},
+// ---------- Transferencia ----------
+{t:"Transferencia",q:"¿Qué diferencia de seguridad hay entre FTP y SFTP?",o:["FTP envía todo sin cifrar; SFTP lo cifra mediante SSH","FTP cifra con TLS y SFTP no cifra nada","Los dos cifran igual, solo cambia el puerto","SFTP es más rápido pero menos seguro que FTP"],e:"FTP: usuario, contraseña y archivos en texto plano."},
+{t:"Transferencia",q:"¿Qué puerto usa habitualmente SFTP?",o:["22","21","993","465"],e:"FTP 21, FTPS 21/990, SFTP 22."},
+{t:"Transferencia",q:"¿Qué es FTPS?",o:["FTP con cifrado TLS","FTP a través de SSH","Un servicio de Google Drive","FTP sin contraseña"],e:"SFTP, en cambio, va sobre SSH."},
+{t:"Transferencia",q:"Te dan usuario, contraseña, una IP y el puerto 22 para subir tu web. ¿Qué usas?",o:["Un cliente SFTP, como FileZilla","Firefox, escribiendo la IP en la barra","LibreOffice Writer, guardando en la IP","Un cliente de correo como Thunderbird"],e:"Puerto 22 = SFTP."},
+{t:"Transferencia",q:"Al conectar por SFTP aparece «Connection refused». ¿Qué compruebas primero?",o:["El protocolo y el puerto","La contraseña","Los permisos de la carpeta","El nombre del archivo"],e:"El servidor existe pero no acepta conexiones en ese puerto."},
+{t:"Transferencia",q:"¿Qué significa «Could not resolve hostname»?",o:["Que no se encuentra un servidor con ese nombre","Que la contraseña es incorrecta","Que no tienes permiso de escritura","Que la huella del servidor ha cambiado"],e:"Revisa que el nombre esté bien escrito y que tengas conexión."},
+{t:"Transferencia",q:"¿Qué significa «530 Login incorrect» en FTP?",o:["Usuario o contraseña incorrectos","Que el servidor no contesta","Que el archivo no existe","Que el puerto está bloqueado"],e:"En SFTP: Permission denied (publickey,password)."},
+{t:"Transferencia",q:"Aparece «WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!». ¿Qué haces?",o:["No continuar: puede ser una suplantación","Aceptar la nueva huella y seguir trabajando","Cambiar el puerto 22 por el 21","Reiniciar el ordenador y volver a probar"],e:"La huella del servidor no coincide con la que aceptaste la primera vez."},
+{t:"Transferencia",q:"¿Qué significa «Connection timed out»?",o:["Que el servidor no contesta","Que el usuario no existe en el servidor","Que el archivo es demasiado grande","Que la contraseña ha caducado"],e:"Tiempo de espera agotado."},
+{t:"Transferencia",q:"En transferencia de archivos, ¿qué es el servidor?",o:["El programa que espera conexiones y guarda los archivos, como OpenSSH","La aplicación que usas para conectarte, como FileZilla","El cable de red que une los dos equipos","El archivo que se quiere enviar"],e:"Cliente: FileZilla, WinSCP, Cyberduck."},
+// ---------- Búsqueda ----------
+{t:"Búsqueda",q:"¿Qué hace el operador site: en un buscador?",o:["Limita los resultados a un sitio o dominio","Busca solo un tipo de archivo","Excluye una palabra de los resultados","Busca la frase exacta"],e:"Ej.: site:developer.mozilla.org fetch"},
+{t:"Búsqueda",q:"¿Qué consulta busca NullPointerException en Stack Overflow sin resultados de Android?",o:["NullPointerException site:stackoverflow.com -android","NullPointerException filetype:stackoverflow android","\"NullPointerException\" OR android stackoverflow","NullPointerException +android site:stackoverflow.com"],e:"site: limita el sitio y -palabra excluye."},
+{t:"Búsqueda",q:"¿Qué operador busca solo archivos PDF?",o:["filetype:pdf","site:pdf","-pdf","\"pdf\""],e:"Ej.: currículo DAM filetype:pdf"},
+{t:"Búsqueda",q:"¿Qué cambia al buscar un mensaje de error entre comillas?",o:["Salen menos resultados, pero con la frase exacta","Salen más resultados y en cualquier orden","Se excluyen las páginas con esas palabras","Solo salen resultados de sitios oficiales"],e:"Sin comillas aparecen las palabras sueltas y en cualquier orden."},
+{t:"Búsqueda",q:"¿Cuál de estas es una fuente fiable de documentación técnica?",o:["La documentación oficial del producto o MDN","El primer foro que aparece en el buscador","Un vídeo cualquiera sin fecha ni autor","Un comentario en una red social"],e:"También organismos oficiales como boe.es."},
+{t:"Búsqueda",q:"¿Qué hay que registrar de una búsqueda de documentación?",o:["La consulta, la URL, la fecha y por qué es fiable","Solo el título de la página encontrada","El número de resultados que salieron","El navegador que se usó"],e:"Así se puede comprobar y repetir la búsqueda."},
+{t:"Búsqueda",q:"En una IA generativa, ¿qué sustituye a las comillas y paréntesis de los buscadores?",o:["Las etiquetas y delimitadores","El operador filetype:","Escribir todo en mayúsculas","Repetir la pregunta varias veces"],e:"Las IA entienden por significado, no por palabras clave exactas."},
+// ---------- Utilidades ----------
+{t:"Utilidades",q:"¿Qué formato de compresión es el habitual en Linux?",o:[".tar.gz",".zip",".rar",".exe"],e:".zip es universal y .7z comprime más."},
+{t:"Utilidades",q:"¿Por qué un .zip con contraseña no sustituye a compartir con permisos en Drive?",o:["Porque no se puede retirar el acceso ni saber quién lo abre","Porque el .zip no se puede abrir en Linux","Porque Drive no permite subir archivos .zip","Porque la contraseña del .zip caduca enseguida"],e:"Además, la contraseña hay que enviarla por otro canal."},
+{t:"Utilidades",q:"¿Qué dice la regla 3-2-1 de las copias de seguridad?",o:["3 copias, 2 soportes distintos y 1 fuera","3 discos, 2 ordenadores y 1 nube","Copias cada 3 días, 2 semanas y 1 mes","3 contraseñas, 2 usuarios y 1 administrador"],e:"La mejor recuperación es una copia de seguridad."},
+{t:"Utilidades",q:"¿Qué herramienta de Linux Mint muestra procesos, CPU y memoria y cierra programas bloqueados?",o:["El Monitor del sistema","El Gestor de actualizaciones","El Analizador de uso de disco","El Gestor de archivadores"],e:"El analizador de disco descubre qué carpetas ocupan más."},
+{t:"Utilidades",q:"Has borrado un archivo desde el gestor de archivos. ¿Qué miras primero?",o:["La papelera","TestDisk","El historial de Google Docs","El Monitor del sistema"],e:"TestDisk y PhotoRec necesitan permisos de administrador."},
+{t:"Utilidades",q:"¿Qué antimalware viene integrado en Windows?",o:["Microsoft Defender","ClamAV para Windows","WinRAR Security","TestDisk Antivirus"],e:"En Linux hay escáneres como ClamAV; lo esencial es actualizar e instalar de fuentes oficiales."},
+{t:"Utilidades",q:"¿Cómo debe ser una buena captura para reportar una incidencia?",o:["Recortada, legible y con la zona clave señalada","De la pantalla completa para que no falte nada","Hecha con el móvil para que sea más rápida","Con muchos colores para que llame la atención"],e:"Se anota en LibreOffice Draw y se exporta a PNG."}
+];
+
+const DESARROLLO = [
+{t:"Correo",q:"Redacta un correo profesional a un cliente para informarle de una incidencia en su servicio, con copia a tu responsable. Indica también qué pondrías en Para, CC y CCO.",modelo:"Para: el cliente. CC: mi responsable.\nAsunto: Incidencia en el acceso a la tienda online – 01/12\n\nEstimada Sra. García:\n\nLe escribo para informarle de que esta mañana, entre las 9:00 y las 10:30, la tienda online no ha permitido iniciar sesión. La causa fue un fallo en el servidor de autenticación, que ya está corregido, y no se han perdido pedidos ni datos. Hemos añadido una alerta para detectarlo antes. Le adjunto el informe técnico de la incidencia.\n\n¿Podría confirmarnos antes del viernes si ha notado algún otro problema?\n\nAtentamente,\n\nNombre Apellidos\nTécnico de soporte · Empresa · soporte@empresa.com\n\nSi el aviso fuera para muchos clientes que no se conocen, irían todos en CCO.",ideas:["Asunto claro y concreto","Saludo adecuado y cuerpo breve: qué pasa, impacto y propuesta","Menciona el adjunto","Llamada a la acción (qué se espera del cliente)","Despedida y firma completa (nombre, cargo, empresa, contacto)","Cliente en Para y responsable en CC (CCO si son muchos que no se conocen)"]},
+{t:"Markdown",q:"Escribe un pequeño README.md de un proyecto que tenga un título, una descripción con negrita, una lista de requisitos, pasos numerados, un enlace, una imagen, un comando como código y una tabla.",modelo:"# Calculadora Fibonacci\n\nPrograma en **Java** que calcula los *n* primeros términos.\n\n## Requisitos\n- Java 21 o superior\n- 50 MB de disco\n\n## Instalación\n1. Descarga el proyecto desde [GitHub](https://github.com/usuario/fibonacci).\n2. Compílalo con `javac Fibonacci.java`.\n3. Ejecútalo con `java Fibonacci`.\n\n![Captura del programa](img/captura.png)\n\n## Opciones\n| Opción | Qué hace |\n|:------:|:--------:|\n| -n | Términos |\n| -h | Ayuda |",ideas:["Títulos con # y ## seguidos de espacio","Negrita con ** y una lista con -","Pasos numerados con 1. 2. 3.","Enlace [texto](url)","Imagen con ! delante y ruta relativa","Código entre acentos graves","Tabla con la fila separadora |:-:|"]},
+{t:"Manual de usuario",q:"¿Qué tiene que tener un manual de usuario? Explica sus partes y cómo se debe presentar.",modelo:"El manual de usuario es documentación externa: explica a un usuario sin conocimientos técnicos cómo usar el programa con lenguaje claro, pasos, capturas y advertencias. Lleva portada (nombre del programa y versión, autor y fecha), índice automático, una introducción con qué es el programa, para qué sirve y a quién va dirigido, los requisitos y cómo se instala o se accede, una descripción de la interfaz, cada función explicada paso a paso con capturas numeradas y descritas, advertencias, una parte de resolución de problemas y preguntas frecuentes, y un glosario o contacto de soporte. Se presenta con estilos de título, letra de 11–12 pt, interlineado 1,5, márgenes de 2,5 cm, pie con número de página y capturas nítidas del mismo tamaño con la zona clave señalada. No lleva el código ni la arquitectura, que son documentación interna.",ideas:["Es documentación externa con lenguaje claro para el usuario","Portada, índice e introducción (qué es, para qué y para quién)","Requisitos e instalación o acceso","Funciones paso a paso con capturas numeradas y descritas","Advertencias, resolución de problemas o FAQ y contacto","Presentación: estilos, 11–12 pt, interlineado 1,5, márgenes y pie de página"]},
+{t:"Elaborar documentos",q:"Explica la estructura y la maquetación que debe tener un informe técnico según la guía de elaboración de documentos.",modelo:"Estructura: portada con título, autores, fecha de entrega y módulo y curso; índice con números de página; introducción con el objetivo y el alcance; cuerpo con secciones numeradas, subtítulos, párrafos cortos y tablas o imágenes con título y fuente; conclusiones; y bibliografía o webgrafía con un estilo uniforme, sin plagio. Maquetación: letra sobria (Arial, Calibri o Times) y no más de dos tipos, cuerpo a 11–12 pt, títulos algo mayores, negrita para resaltar en vez de mayúsculas, interlineado 1,5, márgenes uniformes de unos 2,5 cm, colores sobrios con buen contraste, encabezado y pie discretos con la numeración, figuras numeradas («Figura 1: …») y capturas nítidas del mismo tamaño con descripción. Conviene usar estilos para generar el índice automático.",ideas:["Portada con título, autor, fecha y módulo","Índice, introducción, cuerpo y conclusiones","Bibliografía con estilo uniforme y sin plagio","Letra sobria, 11–12 pt, negrita y no mayúsculas","Interlineado 1,5, márgenes de 2,5 cm, encabezado y pie","Figuras numeradas, capturas descritas y estilos para el índice automático"]},
+{t:"Licencias",q:"Explica la diferencia entre software libre, open source, freeware y software propietario, y entre las licencias copyleft y las permisivas, con un ejemplo de cada una.",modelo:"El software libre respeta las cuatro libertades de la FSF: ejecutar con cualquier propósito, estudiar y modificar, redistribuir y publicar mejoras; puede ser de pago. Open source se centra en el desarrollo colaborativo y la calidad, y en la práctica suele coincidir con el libre (Linux, Firefox). El freeware solo dice que es gratis: normalmente es propietario y no se puede estudiar ni modificar (Google Chrome). El propietario restringe el uso mediante un EULA que prohíbe copiar, modificar o descompilar (Windows). Dentro del libre, las licencias copyleft obligan a que los derivados sigan siendo libres: fuerte en la GPL (Linux), débil en la LGPL o la MPL (Firefox). Las permisivas, como MIT, BSD o Apache, permiten incluso cerrar el código si se conserva el aviso de autoría (Code-OSS de VS Code es MIT).",ideas:["Software libre: las cuatro libertades, aunque sea de pago","Open source: desarrollo colaborativo; suele coincidir con el libre","Freeware: gratis pero propietario; propietario con EULA","Copyleft: los derivados siguen libres (GPL fuerte, LGPL/MPL débil)","Permisivas: MIT, BSD o Apache permiten cerrar el código con el aviso","Un ejemplo correcto de cada tipo"]},
+{t:"Creative Commons",q:"Explica los elementos de las licencias Creative Commons y elige una licencia para: apuntes que se puedan mejorar y sigan libres, fotos solo para blogs sin retocar, y un icono sin ninguna condición.",modelo:"Las licencias CC son para contenidos, no para código, y conservan los derechos de autor concediendo permisos. BY obliga a reconocer al autor y está en todas salvo CC0. SA (compartir igual) obliga a publicar los derivados con la misma licencia: es el copyleft de CC. NC prohíbe el uso comercial. ND prohíbe modificar la obra. CC0 renuncia a todos los derechos (dominio público). Apuntes mejorables que sigan libres: CC BY-SA. Fotos para blogs personales, sin anuncios ni retoques: CC BY-NC-ND. Icono sin ninguna condición: CC0.",ideas:["CC es para contenidos, no para código","BY: reconocer la autoría","SA: compartir igual (copyleft); NC: no comercial; ND: sin modificar","CC0: dominio público","Apuntes → BY-SA; fotos → BY-NC-ND; icono → CC0"]},
+{t:"Elegir software",q:"Elige el software de escritorio, web y móvil para un despacho de abogados, indicando la licencia y el criterio que justifica cada elección.",modelo:"Escritorio: LibreOffice (libre) o las aplicaciones de escritorio de Microsoft 365 (suscripción), porque los escritos confidenciales se trabajan en local (criterio de datos), y un lector de PDF con firma electrónica (gratuito y propietario) para firmar contratos (tareas). Web: un programa de gestión de expedientes en la nube (suscripción), porque varios abogados consultan los mismos casos (usuarios), y correo y calendario compartidos de Google Workspace o Microsoft 365 para la agenda común. Móvil: correo, calendario y app de firma, incluidos en la suscripción, para confirmar citas y firmar fuera del despacho (tareas). Microsoft 365 (híbrido) encaja si se quiere lo confidencial en local; Google Workspace, si prima colaborar desde cualquier sitio.",ideas:["Programas de escritorio con su licencia","Programas web con su licencia","Programas de móvil","Cada elección justificada con un criterio (datos, usuarios, tareas…)","Decisión razonada entre Google Workspace y Microsoft 365"]},
+{t:"On-premise y SaaS",q:"Explica la diferencia entre on-premise y SaaS y pon un ejemplo de entorno productivo en el que convenga cada uno.",modelo:"On-premise es software instalado en los equipos o servidores de la empresa y mantenido por su propio departamento de informática; se suele pagar con licencia perpetua más mantenimiento (como «comprar una casa»). SaaS es software como servicio: está en los servidores del proveedor, se usa desde el navegador o una app, lo mantiene el proveedor y se paga por suscripción o es gratis con límites (como «alojarse en un hotel»). On-premise conviene en la industria: el SCADA y el control de los PLC deben seguir funcionando aunque caiga Internet. SaaS conviene en una oficina con varias sedes que editan los mismos documentos a la vez, con Google Workspace o Microsoft 365.",ideas:["On-premise: instalado y mantenido por la empresa, licencia perpetua","SaaS: en el proveedor, desde el navegador, suscripción","Ejemplo on-premise justificado (industria, datos confidenciales…)","Ejemplo SaaS justificado (colaboración, varias sedes…)"]},
+{t:"Correo",q:"Explica para qué sirven SMTP, IMAP y POP3, y cuándo se usan Para, CC, CCO, Responder, Responder a todos y Reenviar.",modelo:"SMTP sirve para enviar correo, del cliente al servidor y entre servidores. IMAP sirve para recibir sincronizando: el correo se queda en el servidor y todos los dispositivos ven lo mismo, por eso es el recomendado. POP3 recibe descargando los mensajes a un dispositivo y por defecto los borra del servidor, sin sincronizar. En Para van los destinatarios de quienes se espera respuesta o acción; en CC, quienes deben estar informados, como el responsable; en CCO, los destinatarios cuya dirección no deben ver los demás, como un aviso a muchos clientes que no se conocen. Responder llega solo al remitente; Responder a todos, al remitente y a los de Para y CC, y solo se usa si todos necesitan la respuesta; Reenviar lo manda a personas nuevas con el original y los adjuntos, revisando antes que no haya información confidencial.",ideas:["SMTP envía","IMAP recibe sincronizando y es el recomendado; POP3 descarga","Para: acción; CC: informados","CCO: proteger direcciones en envíos masivos","Responder y Responder a todos bien diferenciados","Reenviar revisando lo confidencial"]},
+{t:"Transferencia",q:"Compara FTP, FTPS y SFTP y explica qué comprobarías si al conectar aparece «Connection refused» o «530 Login incorrect».",modelo:"FTP usa el puerto 21 y no cifra nada: usuario, contraseña y archivos viajan en texto plano, así que solo sirve para pruebas o datos públicos. FTPS es FTP con cifrado TLS (puertos 21 o 990). SFTP usa el puerto 22 y lo cifra todo mediante SSH: es el estándar en empresas. «Connection refused» significa que el servidor existe pero no acepta conexiones en ese puerto: hay que comprobar el protocolo y el puerto, por ejemplo si usas FTP en el 21 con un servidor que solo ofrece SFTP en el 22. «530 Login incorrect» significa que el usuario o la contraseña son incorrectos: hay que revisar mayúsculas, espacios y que el usuario sea el correcto.",ideas:["FTP: puerto 21, sin cifrar","FTPS: FTP con TLS","SFTP: puerto 22, cifrado con SSH, estándar","Connection refused: comprobar protocolo y puerto","530: revisar usuario y contraseña"]},
+{t:"Historias de usuario",q:"Escribe una historia de usuario para una aplicación con sus criterios de aceptación y explica las 3 C.",modelo:"Como cliente de la tienda online, quiero guardar productos en una lista de favoritos, para comprarlos más tarde sin tener que buscarlos otra vez. Criterios de aceptación: aparece un botón de corazón en cada producto; al pulsarlo, el producto se añade a «Mis favoritos»; la lista se conserva al cerrar la sesión; al pulsarlo otra vez, el producto se quita. Las 3 C son Card (la historia se escribe en una tarjeta física o digital, como en Jira o Trello), Conversation (no es un contrato: se trabaja entre desarrolladores, diseñadores y cliente) y Confirmation (los criterios de aceptación que dicen cuándo está terminada).",ideas:["Plantilla Como… quiero… para…","Beneficio para el usuario bien expresado","Criterios de aceptación concretos y comprobables","Card, Conversation y Confirmation explicadas"]},
+{t:"Búsqueda",q:"Escribe las consultas para: el real decreto del título de DAW en el BOE en PDF, un error de Java en Stack Overflow sin Android, y «tabla de contenido» en la ayuda de LibreOffice. Explica qué hace cada operador y cómo registrarías la búsqueda.",modelo:"\"Desarrollo de Aplicaciones Web\" real decreto site:boe.es filetype:pdf\nNullPointerException site:stackoverflow.com -android\n\"tabla de contenido\" site:help.libreoffice.org\n\nLas comillas buscan la frase exacta, site: limita a un sitio o dominio, filetype: a un tipo de archivo, el guion excluye una palabra y OR busca una u otra. De cada búsqueda se registra la consulta literal, la URL con la fecha de consulta y por qué la fuente es fiable (documentación oficial, organismos como el BOE o referencias como MDN).",ideas:["Consulta del BOE con site: y filetype:","Consulta de Stack Overflow con site: y -android","Consulta de LibreOffice con comillas y site:","Qué hace cada operador","Registro: consulta, URL, fecha y fiabilidad de la fuente"]}
+];
+
+// ---------- Multiselección: o = opciones, c = índices de las correctas (puede haber 2 a 5). Se puntúa: cada acierto suma, cada error resta, mínimo 0 ----------
+const MULTI = [
+{t:"Licencias",q:"¿Cuáles son libertades del software libre según la FSF?",o:["Ejecutar el programa con cualquier propósito","Estudiar y modificar el programa","Redistribuir copias para ayudar a otros","Mejorar y publicar las mejoras","Restringir el uso solo a la empresa que lo creó"],c:[0,1,2,3],e:"Las cuatro libertades: 0 ejecutar, 1 estudiar y modificar, 2 redistribuir, 3 mejorar y publicar."},
+{t:"Copyleft y permisivas",q:"¿Cuáles de estas licencias son permisivas?",o:["MIT","BSD","Apache 2.0","GPL","MPL 2.0"],c:[0,1,2],e:"Permisivas: MIT, BSD, Apache 2.0. GPL y MPL son copyleft."},
+{t:"Copyleft y permisivas",q:"¿Cuáles de estas licencias son copyleft (de cualquier tipo)?",o:["GPL","MIT","LGPL","Apache 2.0","MPL 2.0"],c:[0,2,4],e:"GPL es copyleft fuerte; LGPL y MPL son copyleft débil."},
+{t:"Creative Commons",q:"¿Qué elementos de Creative Commons prohíben algún uso concreto de la obra?",o:["NC (no comercial)","ND (sin obras derivadas)","SA (compartir igual)","BY (reconocimiento)","CC0 (dominio público)"],c:[0,1],e:"NC prohíbe el uso comercial y ND, modificar. SA obliga a mantener la licencia; BY solo pide citar."},
+{t:"Propietario y otras",q:"¿Cuáles de estos programas son libres según los apuntes?",o:["LibreOffice","Firefox","Google Chrome","WinRAR","GIMP"],c:[0,1,4],e:"LibreOffice y Firefox: MPL 2.0. GIMP: GPL v3. Chrome es freeware y WinRAR, shareware."},
+{t:"Entornos productivos",q:"¿Cuáles son características de SaaS?",o:["Está en los servidores del proveedor","Lo mantiene el proveedor","Se usa desde el navegador o una app","Lo mantiene el departamento de informática de la empresa","Se paga con licencia perpetua más mantenimiento"],c:[0,1,2],e:"Las dos últimas son características de on-premise."},
+{t:"Entornos productivos",q:"¿Cuáles son criterios para analizar las necesidades de software?",o:["Tareas","Usuarios","Licencia y coste","Color corporativo del logo","Datos y conectividad"],c:[0,1,2,4],e:"Criterios: tareas, usuarios, datos, conectividad, requisitos, licencia y coste, soporte."},
+{t:"Documentación",q:"¿Qué herramientas sirven para documentar o colaborar en documentos?",o:["Google Docs","Notion","Google Chrome","Wiki de GitHub","GIMP"],c:[0,1,3],e:"Chrome y GIMP no son herramientas de documentación."},
+{t:"Búsqueda",q:"¿Qué prácticas mejoran una búsqueda de documentación técnica?",o:["Usar comillas para buscar una frase exacta","Usar site: para limitar la búsqueda a una web oficial","Copiar la respuesta sin registrar la fuente","Usar -palabra para excluir resultados","Buscar solo en redes sociales"],c:[0,1,3],e:"Hay que registrar la consulta, la URL y la fecha."},
+{t:"Utilidades",q:"¿Qué exige la regla 3-2-1 de copias de seguridad?",o:["3 copias","2 soportes distintos","1 copia fuera del lugar de trabajo","Copias diarias en la misma memoria USB","Una única contraseña para todo"],c:[0,1,2],e:"3 copias, 2 soportes distintos y 1 fuera del lugar de trabajo."},
+{t:"Datos",q:"¿Cuándo está justificado excluir un valor de un gráfico?",o:["Cuando es un código de error documentado","Cuando es imposible según las reglas del sistema","Cuando es muy alto","Cuando es texto donde debería haber un número"],c:[0,1,3],e:"Un valor alto no es un error: puede ser la incidencia que se investiga. Se excluye solo con una regla objetiva."}
+];
+
+// ---------- Enlazar: pares [concepto, definición]. Cada pareja acertada suma; el reparto de definiciones se baraja al mostrar ----------
+const ENLAZAR = [
+{t:"Licencias",q:"Relaciona cada modalidad comercial con su descripción.",pares:[["OEM","Viene preinstalada y queda ligada a un equipo"],["Retail","Se compra por separado y puede trasladarse a otro equipo"],["Suscripción","Se paga periódicamente; si dejas de pagar, deja de funcionar"],["Perpetua","Pago único: la versión comprada se usa indefinidamente"]]},
+{t:"Licencias",q:"Relaciona cada licencia con su tipo.",pares:[["MIT","Permisiva: basta con conservar el aviso"],["GPL","Copyleft fuerte: las derivadas siguen con GPL y código"],["LGPL","Copyleft débil: se puede enlazar desde software cerrado"],["EULA","Propietaria: prohíbe modificar y descompilar"]]},
+{t:"Software",q:"Relaciona cada tipo de software con su propósito.",pares:[["De sistema","Gestiona el hardware y sirve de base a los demás"],["De aplicación","Resuelve tareas del usuario"],["De programación","Sirve para crear otros programas"],["Utilidades","Mantenimiento y apoyo: compresión, antivirus, monitorización"]]},
+{t:"Creative Commons",q:"Relaciona cada elemento de Creative Commons con lo que significa.",pares:[["BY","Reconocer la autoría"],["SA","Las obras derivadas se publican con la misma licencia"],["NC","No se permite el uso comercial"],["ND","No se permiten obras derivadas"]]},
+{t:"Correo",q:"Relaciona cada protocolo o campo con su función.",pares:[["SMTP","Enviar correo"],["IMAP","Recibir sincronizando entre dispositivos"],["POP3","Descargar los mensajes a un único dispositivo"],["CCO","Destinatarios que no se ven entre sí"]]},
+{t:"Transferencia",q:"Relaciona cada mensaje de error con su significado.",pares:[["Could not resolve hostname","No se encuentra el servidor con ese nombre"],["Connection timed out","El servidor no contesta"],["Connection refused","El servidor existe, pero no acepta en ese puerto"],["530 Login incorrect","Usuario o contraseña incorrectos"]]},
+{t:"Entornos productivos",q:"Relaciona cada concepto con su definición.",pares:[["On-premise","Software instalado y mantenido por la propia empresa"],["SaaS","Servicio del proveedor al que se accede desde el navegador"],["Disparador","Evento que inicia una automatización"],["Acción","Lo que se hace tras el disparador"]]},
+{t:"Documentación",q:"Relaciona cada tipo de documento con su finalidad.",pares:[["Manual de usuario","Explicar cómo usar un programa"],["Guía de instalación","Poner en marcha un sistema"],["Informe técnico","Comunicar formalmente un análisis o proyecto"],["Documentación de API","Explicar a otros desarrolladores cómo usar un servicio"]]}
+];
+
+</script>
+<script>
+// Creador de examen · Sistemas informáticos (SSF).
+// Examen de 25 preguntas = 15 tipo test + 4 multiselección + 4 de enlazar + 2 de desarrollo. Copia del creador de DJK (que parte del de ITK).
+// Test: 0,2 cada una; el fallo no resta. Multiselección: 0,5; cada acierto suma y cada error resta (mínimo 0).
+// Enlazar: 0,5; cada pareja acertada suma su parte. Desarrollo: 1,5 cada una. Máximo 10 puntos.
+// El desarrollo lo corrige el alumno marcando las ideas clave de la respuesta modelo.
+// CONFIG (id, unidades, titulo) lo pone build.js; BANK, MULTI, ENLAZAR y DESARROLLO vienen del banco de cada examen.
+'use strict';
+const app = document.getElementById('app');
+const N_TEST = 15, N_MULTI = 4, N_ENL = 4, N_DEV = 2, N_FALLOS = 10;
+const P_OK = 0.2, P_MAL = 0, P_MULTI = 0.5, P_ENL = 0.5, P_DEV = 1.5;
+const ASIG = 'Sistemas informáticos';
+const L = ['A', 'B', 'C', 'D', 'E', 'F'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => (Math.round(n * 100) / 100).toFixed(2).replace('.', ',');
+const pl = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+
+// ---------- almacenamiento (claves propias de cada examen) ----------
+const K = s => CONFIG.id + '_' + s;
+const MEM = {};
+function store(k, v) {
+  try {
+    if (v === undefined) { const r = localStorage.getItem(k); return r === null ? (MEM[k] ?? null) : JSON.parse(r); }
+    MEM[k] = v; localStorage.setItem(k, JSON.stringify(v));
+  } catch (e) { if (v === undefined) return MEM[k] ?? null; MEM[k] = v; }
+}
+const validas = new Set(BANK.map(q => q.q));
+const seenMap = () => store(K('seen')) || {};
+function failMap() { const f = store(K('fails')) || {}; Object.keys(f).forEach(k => { if (!validas.has(k)) delete f[k]; }); return f; }
+const historial = () => store(K('hist')) || [];
+// Tema: siempre claro al abrir; si lo abre el menú de repaso, usa el tema del menú (?tema=dark|light)
+let tema = (new URLSearchParams(location.search).get('tema') === 'dark' ? 'dark' : 'light');
+
+const IC = {
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>'
+};
+const LOCKUP = '<a class="c-lockup" href="#" data-ir="inicio" aria-label="Inicio"><svg viewBox="0 0 68 194" aria-hidden="true"><use href="#concep-simbolo"/></svg><span class="c-wordmark">Pro<b>AMP</b></span></a>';
+const NOMBRE = 'Creador de examen ' + CONFIG.unidades;
+
+function mount(html) {
+  document.body.classList.toggle('claro', tema === 'light');
+  const root = document.createElement('div');
+  root.className = tema === 'light' ? 'concep' : 'concep-dark';
+  root.innerHTML = html;
+  app.replaceChildren(root);
+  window.scrollTo(0, 0);
+}
+function topBar(centro, derecha) {
+  return '<header class="top">' + LOCKUP + '<span class="sep" aria-hidden="true"></span>' + centro + '<div class="grow"></div><div class="acc">' + (derecha || '') +
+    '<button class="btn btn--ghost icon-btn" data-tema title="Cambiar tema" aria-label="Cambiar tema claro u oscuro">' + (tema === 'light' ? IC.moon : IC.sun) + '</button></div></header>';
+}
+const MODULO = '<div class="modulo"><b>' + ASIG + '</b><span>' + NOMBRE + '</span></div>';
+
+// ---------- inicio ----------
+function vistaInicio(abrir) {
+  const h = historial(), f = failMap();
+  const nf = Object.keys(f).length;
+  const media = h.length ? h.reduce((s, x) => s + x, 0) / h.length : null;
+  const fallos = BANK.filter(q => f[q.q]).sort((a, b) => f[b.q] - f[a.q]);
+  mount(topBar(MODULO) +
+    '<main class="page fade-in"><section class="hero"><div class="halo" aria-hidden="true"></div><div><span class="eyebrow">ProAMP · ' + ASIG + ' · ' + esc(CONFIG.unidades) + '</span>' +
+    '<h1>' + esc(NOMBRE) + '</h1><p>' + esc(CONFIG.titulo) + '. Veinticinco preguntas: 15 tipo test, 4 de multiselección, 4 de enlazar y 2 de desarrollo (escribir un correo, un Markdown, explicar un manual de usuario…). Al corregir ves la nota, la respuesta buena y por qué; el desarrollo lo comparas tú con la respuesta modelo.</p></div>' +
+    '<div class="hero-stats"><div class="stat"><div class="v">' + (BANK.length + MULTI.length + ENLAZAR.length + DESARROLLO.length) + '</div><div class="l">Preguntas</div></div><div class="stat"><div class="v">' + h.length + '</div><div class="l">' + (h.length === 1 ? 'Examen' : 'Exámenes') + '</div></div><div class="stat"><div class="v">' + (media === null ? '—' : fmt(media)) + '</div><div class="l">Nota media</div></div></div></section>' +
+    '<div class="grid2">' +
+    '<section class="card card--accent" aria-labelledby="h-nuevo"><h2 id="h-nuevo">Nuevo examen</h2><p class="sub">Preguntas de todo el temario de ' + esc(CONFIG.unidades) + ', primero las que menos has visto.</p>' +
+    '<ul class="reglas"><li>15 tipo test (una sola correcta, 0,2 cada una), 4 de multiselección (0,5 cada una), 4 de enlazar (0,5 cada una) y 2 de desarrollo (1,5 cada una).</li><li>Los fallos del test no restan. En multiselección, cada error resta un acierto, sin bajar de 0.</li><li>El máximo son 10 puntos.</li></ul>' +
+    '<div class="fila"><button class="btn btn--primary btn--lg" data-empezar="normal">' + IC.play + 'Empezar examen</button></div>' +
+    (h.length ? '<div class="hist"><span>Últimos intentos</span>' + h.slice(-8).map(x => '<span class="nota-chip ' + (x >= 5 ? 'ap' : 'su') + '">' + fmt(x) + '</span>').join('') + '</div>' : '') +
+    '</section>' +
+    '<section class="card" aria-labelledby="h-fallos"><h2 id="h-fallos">Mis fallos</h2>' +
+    (nf ? '<p class="sub">' + pl(nf, 'pregunta guardada', 'preguntas guardadas') + ' del test. Cada fallo o pregunta en blanco suma 1 y cada acierto resta 1; al llegar a 0 sale de la lista.</p>'
+      : '<p class="vacio-txt">Aún no tienes fallos guardados. Haz un examen y aquí aparecerán las preguntas del test que falles o dejes en blanco.</p>') +
+    '<div class="fila"><button class="btn btn--primary" data-empezar="fallos"' + (nf ? '' : ' disabled') + '>' + IC.redo + 'Examen de mis fallos' + (nf ? ' (' + Math.min(N_FALLOS, nf) + ')' : '') + '</button>' +
+    '<button class="btn" data-ver-fallos' + (nf ? '' : ' disabled') + ' aria-expanded="' + (abrir === 'lista') + '">Ver lista</button><button class="btn btn--ghost" data-copia aria-expanded="' + (abrir === 'copia') + '">Copia de seguridad</button></div>' +
+    '<div id="lista"' + (abrir === 'lista' && nf ? '' : ' hidden') + '><ol class="lista-fallos">' + fallos.map(q => '<li><span class="x">×' + f[q.q] + '</span>' + esc(q.q) + '<span class="ok">✓ ' + esc(q.o[0]) + '</span></li>').join('') + '</ol>' +
+    '<div class="fila" style="margin-top:10px"><button class="btn btn--danger btn--sm" data-vaciar>Vaciar lista de fallos</button></div></div>' +
+    '<div id="copia"' + (abrir === 'copia' ? '' : ' hidden') + '><p class="vacio-txt" style="margin:16px 0 0">Los fallos se guardan solo en este navegador. Copia este texto para no perderlos, o pega uno para restaurarlos.</p>' +
+    '<textarea class="copia" id="copiaTxt" spellcheck="false" aria-label="Copia de seguridad de los fallos">' + esc(JSON.stringify(f)) + '</textarea>' +
+    '<div class="fila" style="margin-top:8px"><button class="btn btn--sm" data-copiar>Copiar</button><button class="btn btn--sm" data-restaurar>Restaurar desde el texto</button><span class="msg" id="copiaMsg" role="status"></span></div></div>' +
+    '</section></div></main>');
+  document.title = NOMBRE + ' · ' + ASIG;
+}
+
+// ---------- examen ----------
+// examen = { modo, items: [{tipo:'test', q, opts, resp, prev} | {tipo:'dev', d, texto, marcadas:Set}], corregido, guardado }
+let examen = null;
+function porVistas(pool) { const seen = seenMap(); return shuffle(pool).sort((a, b) => (seen[a.q] || 0) - (seen[b.q] || 0)); }
+function empezar(modo) {
+  const f = failMap();
+  let test, multi = [], enl = [], dev = [];
+  if (modo === 'fallos') {
+    test = shuffle(shuffle(BANK.filter(q => f[q.q])).sort((a, b) => f[b.q] - f[a.q]).slice(0, N_FALLOS));
+    if (!test.length) return;
+  } else {
+    test = porVistas(BANK).slice(0, N_TEST);
+    multi = porVistas(MULTI).slice(0, N_MULTI);
+    enl = porVistas(ENLAZAR).slice(0, N_ENL);
+    dev = porVistas(DESARROLLO).slice(0, N_DEV);
+  }
+  examen = {
+    modo, corregido: false, guardado: false,
+    items: [...test.map(q => ({ tipo: 'test', q, opts: shuffle(q.o.map((text, k) => ({ text, ok: k === 0 }))), resp: null, prev: f[q.q] || 0 })),
+      ...multi.map(q => ({ tipo: 'multi', q, opts: shuffle(q.o.map((text, k) => ({ text, ok: q.c.includes(k) }))), resp: [] })),
+      ...enl.map(q => { const dest = shuffle(q.pares.map((_, k) => k)); return { tipo: 'enl', q, dest, resp: q.pares.map(() => null) }; }),
+      ...dev.map(d => ({ tipo: 'dev', d, texto: '', marcadas: new Set() }))]
+  };
+  vistaExamen();
+}
+const respondida = x => x.tipo === 'test' ? x.resp !== null : x.tipo === 'multi' ? x.resp.length > 0 : x.tipo === 'enl' ? x.resp.some(v => v !== null) : x.texto.trim() !== '';
+const htmlItem = (x, n, c) => x.tipo === 'test' ? htmlTest(x, n, c) : x.tipo === 'multi' ? htmlMulti(x, n, c) : x.tipo === 'enl' ? htmlEnl(x, n, c) : htmlDev(x, n, c);
+// Puntos de un ítem (test, multiselección, enlazar o desarrollo). Multiselección: cada acierto suma y cada error resta, mínimo 0.
+function puntosItem(x) {
+  if (x.tipo === 'dev') return puntosDev(x);
+  if (x.tipo === 'test') return x.resp === null ? 0 : x.opts[x.resp].ok ? P_OK : -P_MAL;
+  if (x.tipo === 'multi') { const ok = x.opts.map(o => o.ok), sel = x.resp, a = sel.filter(k => ok[k]).length, e = sel.length - a; return P_MULTI * Math.max(0, a - e) / ok.filter(Boolean).length; }
+  return P_ENL * x.q.pares.filter((_, i) => x.resp[i] === x.dest.indexOf(i)).length / x.q.pares.length;
+}
+const cuenta = t => examen.items.filter(x => x.tipo === t).length;
+const maxItem = x =>x.tipo === 'test' ? P_OK : x.tipo === 'multi' ? P_MULTI : x.tipo === 'enl' ? P_ENL : P_DEV;
+function htmlMulti(it, n, corregida) {
+  const ok = it.opts.map(o => o.ok);
+  const estado = corregida ? '<span class="estado ' + (puntosItem(it) >= P_MULTI ? 'bien' : 'mal') + '">' + (it.resp.length ? '+' + fmt(puntosItem(it)) + ' de ' + fmt(P_MULTI) : 'En blanco · 0') + '</span>' : '';
+  return '<article class="q' + (corregida ? ' hecha' : '') + '" id="p' + n + '"><div class="meta"><span class="n">Pregunta ' + (n + 1) + '</span><span class="tipo">Multiselección</span><span>· ' + esc(it.q.t) + '</span>' + estado + '</div>' +
+    '<h3 id="h' + n + '">' + esc(it.q.q) + '</h3><p class="sub" style="margin:0 0 8px">Marca todas las correctas.</p><div class="opts" role="group" aria-labelledby="h' + n + '">' +
+    it.opts.map((o, k) => {
+      const cls = corregida ? (ok[k] ? ' bien' : (it.resp.includes(k) ? ' mal' : '')) : '';
+      return '<label class="opt' + cls + '"><input type="checkbox" data-multi="' + n + ':' + k + '"' + (it.resp.includes(k) ? ' checked' : '') + (corregida ? ' disabled' : '') + '><span class="l">' + L[k] + '</span><span class="t">' + esc(o.text) + '</span></label>';
+    }).join('') + '</div>' +
+    (corregida ? '<div class="expl"><b>Correctas: ' + it.opts.filter(o => o.ok).map(o => L[it.opts.indexOf(o)]).join(', ') + '</b><br>' + esc(it.q.e) + '</div>' : '') + '</article>';
+}
+function htmlEnl(it, n, corregida) {
+  const estado = corregida ? '<span class="estado ' + (puntosItem(it) >= P_ENL ? 'bien' : 'mal') + '">+' + fmt(puntosItem(it)) + ' de ' + fmt(P_ENL) + '</span>' : '';
+  return '<article class="q' + (corregida ? ' hecha' : '') + '" id="p' + n + '"><div class="meta"><span class="n">Pregunta ' + (n + 1) + '</span><span class="tipo">Enlazar</span><span>· ' + esc(it.q.t) + '</span>' + estado + '</div>' +
+    '<h3 id="h' + n + '">' + esc(it.q.q) + '</h3><p class="sub" style="margin:0 0 8px">Elige para cada concepto su definición.</p><div class="enl" role="group" aria-labelledby="h' + n + '">' +
+    it.q.pares.map((p, i) => {
+      const bien = it.resp[i] === it.dest.indexOf(i);
+      return '<div class="enl-fila"><span class="enl-c">' + esc(p[0]) + '</span><select class="enl-sel' + (corregida ? (bien ? ' bien' : ' mal') : '') + '" data-enl="' + n + ':' + i + '" aria-label="Definición de ' + esc(p[0]) + '"' + (corregida ? ' disabled' : '') + '><option value="">— elige —</option>' +
+        it.dest.map((j, pos) => '<option value="' + pos + '"' + (it.resp[i] === pos ? ' selected' : '') + '>' + esc(it.q.pares[j][1]) + '</option>').join('') + '</select>' +
+        (corregida && !bien ? '<span class="enl-ok">Va con: ' + esc(p[1]) + '</span>' : '') + '</div>';
+    }).join('') + '</div></article>';
+}
+function htmlTest(it, n, corregida) {
+  const ci = it.opts.findIndex(o => o.ok);
+  let estado = '';
+  if (corregida) estado = it.resp === null ? '<span class="estado blanco">En blanco · 0</span>' : it.resp === ci ? '<span class="estado bien">Correcta · +' + fmt(P_OK).replace(/0$/, '') + '</span>' : '<span class="estado mal">Incorrecta · ' + (P_MAL ? '−' + fmt(P_MAL) : '0') + '</span>';
+  return '<article class="q' + (corregida ? ' hecha' : '') + '" id="p' + n + '"><div class="meta"><span class="n">Pregunta ' + (n + 1) + '</span><span>· ' + esc(it.q.t) + '</span>' +
+    (it.prev && !corregida ? '<span>· fallada ' + pl(it.prev, 'vez', 'veces') + '</span>' : '') + estado + '</div>' +
+    '<h3 id="h' + n + '">' + esc(it.q.q) + '</h3><div class="opts" role="radiogroup" aria-labelledby="h' + n + '">' +
+    it.opts.map((o, k) => {
+      const cls = corregida ? (k === ci ? ' bien' : (k === it.resp ? ' mal' : '')) : '';
+      return '<label class="opt' + cls + '"><input type="radio" name="q' + n + '" value="' + k + '"' + (it.resp === k ? ' checked' : '') + (corregida ? ' disabled' : '') + '><span class="l">' + L[k] + '</span><span class="t">' + esc(o.text) + '</span></label>';
+    }).join('') + '</div>' +
+    (corregida ? '<div class="expl"><b>Respuesta correcta: ' + L[ci] + ') ' + esc(it.opts[ci].text) + '</b><br>' + esc(it.q.e) + '</div>' : '') + '</article>';
+}
+const puntosDev = it => P_DEV * it.marcadas.size / it.d.ideas.length;
+function htmlDev(it, n, corregida) {
+  return '<article class="q' + (corregida ? ' hecha' : '') + '" id="p' + n + '"><div class="meta"><span class="n">Pregunta ' + (n + 1) + '</span><span class="tipo">Desarrollo</span><span>· ' + esc(it.d.t) + '</span></div>' +
+    '<h3 id="h' + n + '">' + esc(it.d.q) + '</h3>' +
+    '<textarea class="resp" data-dev="' + n + '" aria-labelledby="h' + n + '" placeholder="Escribe tu respuesta en unas pocas líneas…"' + (corregida ? ' readonly' : '') + '>' + esc(it.texto) + '</textarea>' +
+    (corregida ? '<div class="modelo"><b>Respuesta modelo</b><br>' + esc(it.d.modelo) + '</div>' +
+      '<div class="ideas" role="group" aria-labelledby="ideas' + n + '"><span class="lbl" id="ideas' + n + '">Marca las ideas que has puesto en tu respuesta</span>' +
+      it.d.ideas.map((idea, k) => '<label class="idea"><input type="checkbox" data-idea="' + n + ':' + k + '"' + (it.marcadas.has(k) ? ' checked' : '') + (examen.guardado ? ' disabled' : '') + '><span>' + esc(idea) + '</span></label>').join('') +
+      '<div class="puntos-dev" id="pd' + n + '">' + fmt(puntosDev(it)) + ' de ' + fmt(P_DEV) + ' puntos</div></div>' : '') + '</article>';
+}
+function vistaExamen() {
+  const it = examen.items;
+  const cuenta = t => it.filter(x => x.tipo === t).length;
+  const desglose = [[cuenta('test'), 'test'], [cuenta('multi'), 'multiselección'], [cuenta('enl'), 'enlazar'], [cuenta('dev'), 'desarrollo']].filter(([n]) => n).map(([n, t]) => n + ' ' + t).join(' · ');
+  mount(topBar('<button class="btn btn--ghost btn--sm" data-salir>' + IC.back + 'Salir</button><div class="modulo"><b>' + (examen.modo === 'fallos' ? 'Examen de mis fallos' : 'Examen') + '</b><span>' + desglose + '</span></div>',
+    '<span class="progreso" id="prog" aria-live="polite"></span>') +
+    '<main class="examen-page fade-in">' + it.map((x, n) => htmlItem(x, n, false)).join('') + '</main>' +
+    '<div class="barra-fija"><div class="in"><button class="btn btn--primary" data-corregir>' + IC.check + 'Corregir examen</button><nav class="puntos" aria-label="Ir a una pregunta" id="puntos"></nav><span class="aviso" id="aviso" role="status"></span></div></div>');
+  progreso();
+}
+function progreso() {
+  const r = examen.items.filter(respondida).length;
+  const p = document.getElementById('prog'); if (p) p.textContent = r + '/' + examen.items.length;
+  const pt = document.getElementById('puntos');
+  if (pt) pt.innerHTML = examen.items.map((x, n) => '<a href="#p' + n + '" class="' + (respondida(x) ? 'r' : '') + '" aria-label="Pregunta ' + (n + 1) + (respondida(x) ? ', respondida' : '') + '">' + (n + 1) + '</a>').join('');
+}
+
+// ---------- corrección ----------
+function cuentas() {
+  let ok = 0, mal = 0, blanco = 0, test = 0, multi = 0, enl = 0, dev = 0;
+  examen.items.forEach(x => {
+    const p = puntosItem(x);
+    if (x.tipo === 'dev') dev += p;
+    else if (x.tipo === 'test') { test += p; if (x.resp === null) blanco++; else if (x.opts[x.resp].ok) ok++; else mal++; }
+    else if (x.tipo === 'multi') { multi += p; if (!x.resp.length) blanco++; }
+    else { enl += p; if (!respondida(x)) blanco++; }
+  });
+  const maximo = examen.items.reduce((s, x) => s + maxItem(x), 0);
+  const bruto = Math.max(0, test + multi + enl + dev);
+  return { ok, mal, blanco, test, multi, enl, dev, maximo, bruto, nota: bruto * 10 / maximo };
+}
+function corregir() {
+  examen.corregido = true;
+  const tests = examen.items.filter(x => x.tipo === 'test');
+  // preguntas vistas y registro de fallos del test (se guarda al corregir)
+  const seen = seenMap(); examen.items.forEach(x => { const k = x.tipo === 'dev' ? x.d.q : x.q.q; seen[k] = (seen[k] || 0) + 1; }); store(K('seen'), seen);
+  const f = failMap(); let nuevas = 0, superadas = 0;
+  tests.forEach(x => {
+    const bien = x.resp !== null && x.opts[x.resp].ok;
+    if (!bien) { if (!f[x.q.q]) nuevas++; f[x.q.q] = (f[x.q.q] || 0) + 1; }
+    else if (f[x.q.q]) { f[x.q.q]--; if (f[x.q.q] <= 0) { delete f[x.q.q]; superadas++; } }
+  });
+  store(K('fails'), f);
+  examen.fallosInfo = { nuevas, superadas, quedan: Object.keys(f).length };
+  if (!examen.items.some(x => x.tipo === 'dev')) guardarNota();
+  vistaResultado();
+}
+function guardarNota() {
+  if (examen.guardado) return;
+  examen.guardado = true;
+  const h = historial(); h.push(cuentas().nota); store(K('hist'), h.slice(-20));
+}
+function htmlCabecera() {
+  const c = cuentas(), ap = c.nota >= 5, fi = examen.fallosInfo, hayDev = examen.items.some(x => x.tipo === 'dev');
+  return '<div class="resultado"><div class="big">' + fmt(c.nota) + '<small> /10</small></div>' +
+    '<div><div class="veredicto ' + (ap ? 'ap' : 'su') + '">' + (c.nota >= 9 ? 'Sobresaliente' : c.nota >= 7 ? 'Notable' : c.nota >= 6 ? 'Bien' : ap ? 'Aprobado' : 'Suspenso') + (hayDev && !examen.guardado ? ' (falta corregir el desarrollo)' : '') + '</div><div class="medidor"><div style="width:' + Math.min(100, c.nota * 10) + '%"></div></div>' +
+    '<div class="resumen">' + fmt(c.bruto) + ' de ' + fmt(c.maximo).replace(/,00$/, '') + ' puntos · ' + pl(c.ok, 'correcta', 'correctas') + ' · ' + pl(c.mal, 'incorrecta', 'incorrectas') + ' · ' + c.blanco + ' en blanco</div>' +
+    '<div class="resumen">Lista de fallos: ' + (fi.nuevas ? '+' + pl(fi.nuevas, 'nueva', 'nuevas') : 'ninguna nueva') + (fi.superadas ? ' · ' + pl(fi.superadas, 'superada', 'superadas') : '') + ' · ' + fi.quedan + ' en total.</div></div></div>' +
+    '<div class="desglose"><div><div class="v">+' + fmt(c.ok * P_OK) + '</div><div class="l">Aciertos test</div></div>' + (P_MAL ? '<div><div class="v">' + (c.mal ? '−' : '') + fmt(c.mal * P_MAL) + '</div><div class="l">Fallos test</div></div>' : '') +
+    (cuenta('multi') ? '<div><div class="v">+' + fmt(c.multi) + '</div><div class="l">Multiselección</div></div>' : '') +
+    (cuenta('enl') ? '<div><div class="v">+' + fmt(c.enl) + '</div><div class="l">Enlazar</div></div>' : '') +
+    (hayDev ? '<div><div class="v">+' + fmt(c.dev) + '</div><div class="l">Desarrollo</div></div>' : '') + '<div><div class="v">' + fmt(c.bruto) + '</div><div class="l">Total (sobre ' + fmt(c.maximo).replace(/,00$/, '') + ')</div></div></div>';
+}
+function vistaResultado() {
+  const it = examen.items, hayDev = it.some(x => x.tipo === 'dev');
+  const quedan = examen.fallosInfo.quedan;
+  const orden = hayDev ? [...it.map((x, n) => [x, n]).filter(([x]) => x.tipo === 'dev'), ...it.map((x, n) => [x, n]).filter(([x]) => x.tipo !== 'dev')] : it.map((x, n) => [x, n]);
+  mount(topBar('<button class="btn btn--ghost btn--sm" data-ir="inicio">' + IC.back + 'Inicio</button><div class="modulo"><b>Resultado</b><span>' + (examen.modo === 'fallos' ? 'Examen de mis fallos' : NOMBRE) + '</span></div>') +
+    '<main class="examen-page fade-in"><section class="card card--accent"><div id="cab">' + htmlCabecera() + '</div>' +
+    '<div class="fila" style="margin-top:16px">' + (hayDev ? '<button class="btn btn--primary" data-guardar' + (examen.guardado ? ' disabled' : '') + '>' + IC.save + (examen.guardado ? 'Nota guardada' : 'Guardar nota') + '</button>' : '') +
+    '<button class="btn' + (hayDev ? '' : ' btn--primary') + '" data-empezar="normal">' + IC.play + 'Nuevo examen</button><button class="btn" data-empezar="fallos"' + (quedan ? '' : ' disabled') + '>' + IC.redo + 'Examen de mis fallos' + (quedan ? ' (' + Math.min(N_FALLOS, quedan) + ')' : '') + '</button></div></section>' +
+    (hayDev && !examen.guardado ? '<p class="pendiente" style="margin-top:18px"><b>Corrige tu desarrollo.</b> Compara cada respuesta con la modelo y marca las ideas que hayas puesto: cada pregunta vale ' + fmt(P_DEV).replace(/,00$/, '') + ' punto repartido entre sus ideas.' + ' Cuando acabes, pulsa «Guardar nota».</p>' : '') +
+    '<h2 class="seccion-t">Corrección</h2>' + orden.map(([x, n]) => htmlItem(x, n, true)).join('') + '</main>');
+}
+
+// ---------- eventos ----------
+function armar(b, texto, alDesarmar) {
+  if (b.dataset.c) return false;
+  const antes = b.innerHTML;
+  b.dataset.c = '1'; b.lastChild.textContent = texto;
+  setTimeout(() => { if (b.isConnected && b.dataset.c) { delete b.dataset.c; b.innerHTML = antes; if (alDesarmar) alDesarmar(); } }, 4000);
+  return true;
+}
+function cambiarTema(btn) {
+  tema = tema === 'light' ? 'dark' : 'light'; store('concep_tema', tema);
+  const root = app.firstElementChild; root.classList.remove('concep', 'concep-dark'); root.classList.add(tema === 'light' ? 'concep' : 'concep-dark');
+  document.body.classList.toggle('claro', tema === 'light'); btn.innerHTML = tema === 'light' ? IC.moon : IC.sun;
+}
+app.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.dataset.dev !== undefined && examen && !examen.corregido) { examen.items[+t.dataset.dev].texto = t.value; progreso(); }
+});
+app.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.type === 'radio' && examen && !examen.corregido) { examen.items[+t.name.slice(1)].resp = +t.value; progreso(); const a = document.getElementById('aviso'); if (a) a.textContent = ''; }
+  if (t.dataset.multi !== undefined && examen && !examen.corregido) {
+    const [n, k] = t.dataset.multi.split(':').map(Number), r = examen.items[n].resp;
+    if (t.checked) { if (!r.includes(k)) r.push(k); } else { examen.items[n].resp = r.filter(v => v !== k); }
+    examen.items[n].resp.sort((a, b) => a - b); progreso(); const a = document.getElementById('aviso'); if (a) a.textContent = '';
+  }
+  if (t.dataset.enl !== undefined && examen && !examen.corregido) {
+    const [n, i] = t.dataset.enl.split(':').map(Number);
+    examen.items[n].resp[i] = t.value === '' ? null : +t.value; progreso(); const a = document.getElementById('aviso'); if (a) a.textContent = '';
+  }
+  if (t.dataset.idea && examen && examen.corregido && !examen.guardado) {
+    const [n, k] = t.dataset.idea.split(':').map(Number), it = examen.items[n];
+    t.checked ? it.marcadas.add(k) : it.marcadas.delete(k);
+    document.getElementById('pd' + n).textContent = fmt(puntosDev(it)) + ' de ' + fmt(P_DEV) + ' puntos';
+    document.getElementById('cab').innerHTML = htmlCabecera();
+  }
+});
+app.addEventListener('click', async ev => {
+  const b = ev.target.closest('button, a[data-ir]');
+  if (!b) return;
+  if (b.hasAttribute('data-tema')) return cambiarTema(b);
+  if (b.dataset.ir === 'inicio') {
+    ev.preventDefault();
+    if (examen && examen.corregido && !examen.guardado) guardarNota(); // no se pierde la nota si sales sin pulsar «Guardar»
+    examen = null; return vistaInicio();
+  }
+  if (b.dataset.empezar) { if (examen && examen.corregido && !examen.guardado) guardarNota(); return empezar(b.dataset.empezar); }
+  if (b.hasAttribute('data-guardar')) { guardarNota(); return vistaResultado(); }
+  if (b.hasAttribute('data-salir')) {
+    if (armar(b, '¿Seguro?')) return;
+    examen = null; return vistaInicio();
+  }
+  if (b.hasAttribute('data-corregir')) {
+    const blancas = examen.items.filter(x => !respondida(x)).length;
+    const aviso = document.getElementById('aviso');
+    if (blancas && armar(b, 'Corregir igualmente', () => { aviso.textContent = ''; })) { aviso.textContent = (blancas === 1 ? 'Te queda 1 pregunta' : 'Te quedan ' + blancas + ' preguntas') + ' sin responder.'; return; }
+    return corregir();
+  }
+  if (b.hasAttribute('data-ver-fallos')) { const l = document.getElementById('lista'); l.hidden = !l.hidden; b.setAttribute('aria-expanded', !l.hidden); return; }
+  if (b.hasAttribute('data-copia')) { const c = document.getElementById('copia'); c.hidden = !c.hidden; b.setAttribute('aria-expanded', !c.hidden); return; }
+  if (b.hasAttribute('data-vaciar')) {
+    if (armar(b, 'Pulsa otra vez para vaciarla')) return;
+    store(K('fails'), {}); return vistaInicio();
+  }
+  if (b.hasAttribute('data-copiar')) {
+    const ta = document.getElementById('copiaTxt'), m = document.getElementById('copiaMsg');
+    try { await navigator.clipboard.writeText(ta.value); m.textContent = 'Copiado'; } catch (e) { ta.select(); m.textContent = 'Selecciona el texto y cópialo a mano'; }
+    return;
+  }
+  if (b.hasAttribute('data-restaurar')) {
+    const m = document.getElementById('copiaMsg');
+    try {
+      const data = JSON.parse(document.getElementById('copiaTxt').value);
+      if (typeof data !== 'object' || Array.isArray(data) || !data) throw 0;
+      const limpio = {}; Object.entries(data).forEach(([k, v]) => { if (validas.has(k) && +v > 0) limpio[k] = Math.round(+v); });
+      if (!Object.keys(limpio).length) { m.textContent = 'La copia no tiene ninguna pregunta válida; no se ha cambiado nada. Para borrar la lista usa «Vaciar».'; return; }
+      store(K('fails'), limpio); vistaInicio('copia');
+      document.getElementById('copiaMsg').textContent = Object.keys(limpio).length === 1 ? 'Restaurada 1 pregunta' : 'Restauradas ' + Object.keys(limpio).length + ' preguntas';
+    } catch (e) { m.textContent = 'El texto no es una copia válida'; }
+  }
+});
+// Si se cierra la pestaña o el menú cambia de vista (el iframe recibe pagehide, no beforeunload), la nota no se pierde
+const guardarAlSalir = () => { if (examen && examen.corregido && !examen.guardado) guardarNota(); };
+window.addEventListener('beforeunload', guardarAlSalir);
+window.addEventListener('pagehide', guardarAlSalir);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarAlSalir(); });
+vistaInicio();
+
+</script>
+</body>
+</html>

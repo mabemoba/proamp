@@ -1,0 +1,217 @@
+/* =====================================================================
+   Estilo ProAMP sobre el menú de José (copia local).
+   Va DESPUÉS de concep.css y styles.css: solo cambia el aspecto
+   (colores, letra, bordes, sombras). La estructura y el funcionamiento
+   siguen siendo los de app.js y datos.js.
+   ===================================================================== */
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fuentes/jost-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Google Sans Flex"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fuentes/google-sans-flex-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Google Sans Code"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fuentes/google-sans-code-400-latin.woff2) format("woff2"); }
+
+/* ---------- tokens: blanco y tinta, bordes finos, cobre de acento ---------- */
+:root {
+  --f-marca: "Jost", "Google Sans Flex", system-ui, sans-serif;
+  --f-titulo: "Jost", "Google Sans Flex", system-ui, sans-serif;
+  --f-texto: "Google Sans Flex", system-ui, sans-serif;
+  --f-ui: "Google Sans Flex", system-ui, sans-serif;
+  --f-prosa: "Google Sans Flex", system-ui, sans-serif;
+  --f-mono: "Google Sans Code", ui-monospace, monospace;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 20px;
+}
+:root, .concep {
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F3F2;
+  --border: #D9D9D9; --border-strong: #C4C4C4; --linea-suave: #ECECEC;
+  --text: #1F1F1F; --text-2: #5F6368; --text-3: #80868B;
+  --accent-text: #A34A2B; --focus: #A34A2B; --th-bg: #1F1F1F;
+  --glass: rgba(255, 255, 255, .94);
+  --cobre: #A34A2B; --cobre-suave: #F6E7DF; --crema: #F7F2EB; --cartel: #1F1F1F; --punto-fondo: rgba(0, 0, 0, .055);
+  --lift: 0 1px 2px rgba(0, 0, 0, .06), 0 14px 34px -14px rgba(0, 0, 0, .22);
+  --shadow: var(--lift);
+}
+.concep-dark, [data-concep="dark"] {
+  --bg: #000000; --surface: #111111; --surface-2: #1C1C1C;
+  --border: #3A3B3D; --border-strong: #4A4B4D; --linea-suave: #232425;
+  --text: #E8EAED; --text-2: #9AA0A6; --text-3: #6F757A;
+  --accent-text: #D98C5F; --focus: #D98C5F; --th-bg: #1C1C1C;
+  --glass: rgba(0, 0, 0, .9);
+  --cobre: #D98C5F; --cobre-suave: #2A1A12; --crema: #0E0D0C; --cartel: #1C1C1C; --punto-fondo: rgba(255, 255, 255, .06);
+  --lift: 0 1px 2px rgba(0, 0, 0, .6), 0 16px 36px -14px rgba(0, 0, 0, .9);
+  --shadow: var(--lift);
+}
+/* Acento: cobre para los detalles y píldora negra para la acción principal */
+#app > div {
+  --acento: var(--cobre); --acento-linea: var(--cobre); --acento-fondo: var(--text); --acento-tinta: var(--bg);
+  --acento-texto: var(--cobre); --acento-halo: transparent;
+}
+#app > div.en-asig { --acento: var(--asig); --acento-linea: var(--asig); --acento-fondo: var(--text); --acento-tinta: var(--bg); --focus: var(--text); }
+/* La letra solo tiene los pesos 400 y 500: sin negritas falsas */
+#app, #app * { font-synthesis: none; }
+#app { font-size: 14px; color: var(--text); }
+
+/* ---------- fondo: liso, con puntos muy suaves solo arriba ---------- */
+body { background: #000; }
+body.claro { background: #fff; }
+#app > div::after { display: none; }
+#app > div::before, #app > div.en-asig::before, #app > div.concep-dark::before {
+  position: absolute; inset: 0 0 auto 0; height: 560px; opacity: 1;
+  background-image: radial-gradient(circle, var(--punto-fondo) 1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.hero .halo, .fondo, .slide .brillo { display: none; }
+
+/* ---------- marca: símbolo en tinta con el destello en cobre ---------- */
+#cg stop { stop-color: #E8EAED; }
+body.claro #cg stop { stop-color: #1F1F1F; }
+#cf stop { stop-color: #D98C5F; }
+body.claro #cf stop { stop-color: #A34A2B; }
+#concep-simbolo .chispa { fill: #D98C5F; }
+body.claro #concep-simbolo .chispa { fill: #A34A2B; }
+#app .c-wordmark { font-family: var(--f-marca); font-weight: 400; font-size: 21px; letter-spacing: -.01em; text-transform: none; }
+#app .c-wordmark b { font-weight: 500; }
+#app .c-lockup svg { width: .8em; height: 2.3em; }
+
+/* ---------- botones: píldoras ---------- */
+#app .btn { border-radius: 999px; border-width: .8px; border-color: var(--border); background: transparent; font-family: var(--f-ui); font-weight: 500; font-size: 13.5px; box-shadow: none; }
+#app .btn:hover { background: var(--surface-2); }
+#app .btn--primary, #app .ficha .btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); box-shadow: none; }
+#app .btn--primary:hover { background: var(--text); filter: none; opacity: .86; box-shadow: none; }
+#app .btn--ghost { border-color: transparent; }
+#app .icon-btn { border-color: var(--border); border-radius: 50%; }
+#app .top .icon-btn { width: 40px; min-height: 40px; }
+
+/* ---------- barra superior ---------- */
+#app .top { background: var(--glass); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: .8px solid var(--linea-suave); min-height: 64px; }
+#app .top::after, #app .franja::after { display: none; }
+#app .top .sep { background: var(--border); }
+#app .top .modulo b { font-family: var(--f-titulo); font-weight: 400; font-size: 15px; }
+#app .top .modulo span { font-size: 12px; }
+#app .qtab { border-radius: 999px; border: .8px solid transparent; font-family: var(--f-mono); font-weight: 400; font-size: 12.5px; color: var(--text-2); }
+#app .qtab:hover { background: var(--surface-2); }
+#app .qtab[aria-current="true"] { background: transparent; border-color: var(--text); color: var(--text); }
+#app .qtab[aria-current="true"]::after { display: none; }
+
+/* ---------- etiquetas en monoespaciada, sin mayúsculas ---------- */
+#app .eyebrow, #app .en-asig .eyebrow, #app .ficha .eyebrow, #app .seccion > h2, #app .carr-cab h2, #app .mini, #app .pa-eyebrow {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--text); font-family: var(--f-mono); font-weight: 400; font-size: 13px; letter-spacing: 0; text-transform: none; }
+#app .carr-cab .pos { color: var(--text-3); }
+
+/* ---------- inicio: título fino y centrado ---------- */
+#app .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; }
+#app .hero h1 { font-weight: 400; letter-spacing: -.01em; max-width: none; }
+#app .hero p { margin: 0 auto; }
+#app .hero p b { font-weight: 500; }
+#app .hero-stats { justify-content: center; gap: 8px; }
+#app .stat { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 14px 7px 12px; border-radius: 999px; border: .8px solid var(--border); background: var(--surface); }
+#app .stat .v { font-family: var(--f-titulo); font-weight: 400; font-size: 18px; }
+#app .stat .l { margin: 0; font-family: var(--f-mono); font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--text-2); }
+#app .stat .l svg { color: var(--cobre); }
+
+/* ---------- carrusel: tarjetas blancas que flotan ---------- */
+#app .carr-flechas .btn { border-color: var(--border); background: var(--surface); }
+#app .slide, #app .concep .slide { background: var(--surface); border: .8px solid var(--border); border-radius: 20px; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+#app .slide.activa { border-color: var(--border); box-shadow: var(--lift); }
+#app .slide::before { display: none; }
+#app .slide .sigla { font-family: var(--f-titulo); font-weight: 400; letter-spacing: -.01em; color: color-mix(in srgb, var(--c) 72%, var(--text)); }
+#app .slide .sigla small { font-family: var(--f-mono); font-weight: 400; color: var(--text-3); letter-spacing: 0; }
+#app .slide .nom { font-weight: 400; letter-spacing: 0; }
+#app .slide .arte { color: color-mix(in srgb, var(--c) 13%, transparent); }
+#app .cifra { background: var(--surface-2); border: 0; border-radius: 12px; }
+#app .cifra b { font-family: var(--f-titulo); font-weight: 400; }
+#app .cifra svg { color: color-mix(in srgb, var(--c) 70%, var(--text)); }
+#app .cifra span { font-family: var(--f-mono); text-transform: none; letter-spacing: 0; }
+#app .cifra.cero { background: transparent; border: .8px dashed var(--border); }
+#app .slide .entrar { height: 38px; padding: 0 16px; border-radius: 999px; background: var(--text); color: var(--bg); font-family: var(--f-ui); font-weight: 500; font-size: 13.5px; }
+#app .escena::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--text) 9%, transparent), transparent); }
+#app .escena:focus-visible .slide.activa { outline-color: var(--text); }
+#app .punto { border: .8px solid var(--border); font-family: var(--f-mono); font-weight: 400; font-size: 12px; }
+#app .punto:hover { background: var(--surface-2); }
+#app .punto[aria-current="true"] { background: transparent; border-color: var(--text); color: var(--text); }
+
+/* ---------- ficha de la asignatura de delante ---------- */
+#app .ficha { background: var(--surface); border: .8px solid var(--border); border-radius: 20px; }
+#app .ficha::before { display: none; }
+#app .marca { color: color-mix(in srgb, var(--c) 6%, transparent); }
+#app .ficha-cab h3 { font-weight: 400; letter-spacing: -.01em; }
+#app .ficha-cab h3 small { font-family: var(--f-mono); font-weight: 400; letter-spacing: 0; }
+#app .fsec, #app .concep .fsec, #app .concep-dark .fsec { background: var(--surface); border: .8px solid var(--border); border-radius: 16px; }
+#app .fsec::after { display: none; }
+#app .fsec:hover { border-color: var(--border); box-shadow: var(--lift); }
+#app .fsec-deco { color: color-mix(in srgb, var(--c) 6%, transparent); }
+#app .fsec-ico { border-radius: 50%; border: .8px solid var(--border); background: transparent; color: var(--text); }
+#app .fsec-n { font-weight: 400; letter-spacing: -.01em; color: var(--text); }
+#app .fsec-t { font-family: var(--f-titulo); font-weight: 400; font-size: 16px; }
+#app .fsec-lista li { font-size: 12.5px; }
+#app .fsec-ir { font-weight: 500; color: var(--text); }
+#app .fsec.cero { border: .8px dashed var(--border); background: transparent; }
+#app .fsec.cero .fsec-ico { background: transparent; color: var(--text-3); }
+#app .fsec.cero .fsec-n, #app .fsec.cero .fsec-ir { color: var(--text-3); }
+
+/* ---------- página de la asignatura ---------- */
+#app .pa { background: color-mix(in srgb, var(--asig) 11%, var(--bg)); color: var(--text); border: .8px solid color-mix(in srgb, var(--asig) 30%, var(--border)); border-radius: 20px; box-shadow: none; }
+#app .pa-orbitas { background: repeating-radial-gradient(circle, transparent 0 42px, color-mix(in srgb, var(--asig) 30%, transparent) 42px 43px); }
+#app .pa-arte { color: color-mix(in srgb, var(--asig) 30%, transparent); }
+#app .pa h1 { font-weight: 400; letter-spacing: -.01em; color: var(--text); }
+#app .pa p { font-weight: 400; color: var(--text-2); }
+#app .pa-btn { background: var(--text); color: var(--bg); border-color: var(--text); box-shadow: none; }
+#app .pa-btn:hover { background: var(--text); filter: none; opacity: .86; transform: none; }
+#app .pa-btn2 { background: transparent; color: var(--text); border-color: var(--text); }
+#app .pa-btn2:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+#app .pa-cifra { background: var(--surface); border: .8px solid var(--border); color: var(--text); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#app .pa-cifra:hover { background: var(--surface); box-shadow: var(--lift); }
+#app .pa-cifra b { font-family: var(--f-titulo); font-weight: 400; }
+#app .pa-cifra span:last-child { font-family: var(--f-mono); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-2); }
+
+/* Selector Examen / Resumen / Ayuda: píldora negra que se desliza */
+#app .selector { border: .8px solid var(--border); border-radius: 999px; background: var(--surface); box-shadow: 0 10px 30px -24px rgba(0, 0, 0, .4); }
+#app .selector .pildora { border-radius: 999px; background: var(--text); box-shadow: none; }
+#app .sel { border-radius: 999px; font-family: var(--f-ui); font-weight: 500; font-size: 14px; }
+#app .sel[aria-selected="true"] { color: var(--bg); }
+#app .panel .intro { color: var(--text-2); }
+#app .panel-pie { border-top: .8px solid var(--linea-suave); }
+
+/* Temario: nodos blancos con la etiqueta de unidad en tono suave */
+#app .ruta-lista li:not(:last-child)::after { height: 1px; background: var(--border); }
+#app .nodo, #app .concep .nodo { background: var(--surface); border: .8px solid var(--border); }
+#app .nodo:hover:not(:disabled) { border-color: var(--border); box-shadow: var(--lift); }
+#app .nodo-u { background: color-mix(in srgb, var(--acento) 16%, var(--bg)); color: color-mix(in srgb, var(--acento) 70%, var(--text)); font-family: var(--f-mono); font-weight: 400; }
+#app .nodo-t { font-family: var(--f-titulo); font-weight: 400; font-size: 15px; }
+#app .nodo-i { border-radius: 50%; background: transparent; border: .8px solid var(--border); }
+#app .nodo-i.si { background: transparent; border-color: var(--text); color: var(--text); }
+
+/* Tarjetas de examen: cartel oscuro arriba (como en ProAMP), resumen en crema y ayuda en el tono de la asignatura */
+#app .examen, #app .concep .examen { background: var(--surface); border: .8px solid var(--border); border-radius: 20px; box-shadow: none; }
+#app .examen:hover { border-color: var(--border); box-shadow: var(--lift); }
+#app .ex-cab { background: var(--cartel); color: #E8EAED; }
+#app .ex-cab::before { background: radial-gradient(circle, rgba(255, 255, 255, .1) 1px, transparent 1.6px) 0 0 / 14px 14px; }
+#app .ex-arte { color: rgba(255, 255, 255, .08); }
+#app .ex-u { font-weight: 400; letter-spacing: -.01em; color: color-mix(in srgb, var(--acento) 55%, #fff); }
+#app .ex-chip { border: .8px solid rgba(255, 255, 255, .22); background: transparent; color: #E8EAED; font-family: var(--f-mono); font-weight: 400; text-transform: none; letter-spacing: 0; }
+#app .examen--resumen .ex-cab { background: var(--crema); color: var(--text); }
+#app .examen--ayuda .ex-cab { background: color-mix(in srgb, var(--acento) 13%, var(--bg)); color: var(--text); }
+#app .examen--resumen .ex-cab::before, #app .examen--ayuda .ex-cab::before { background: radial-gradient(circle, var(--punto-fondo) 1px, transparent 1.6px) 0 0 / 14px 14px; }
+#app .examen--resumen .ex-arte, #app .examen--ayuda .ex-arte { color: color-mix(in srgb, var(--acento) 18%, transparent); }
+#app .examen--resumen .ex-u, #app .examen--ayuda .ex-u { color: color-mix(in srgb, var(--acento) 65%, var(--text)); }
+#app .examen--resumen .ex-chip, #app .examen--ayuda .ex-chip { border-color: var(--border); color: var(--text-2); }
+#app .examen h3 { font-weight: 400; letter-spacing: -.01em; font-size: 18px; }
+#app .examen p { font-size: 14px; }
+#app .ex-tags li { border-radius: 10px; background: var(--surface-2); font-family: var(--f-mono); font-weight: 400; }
+#app .ex-flecha { border: .8px solid var(--border); color: var(--text); }
+#app .examen:hover .ex-flecha { border-color: var(--text); color: var(--text); }
+#app .vacio { border: .8px dashed var(--border); border-radius: 20px; }
+#app .vacio h3 { font-weight: 400; }
+#app .vacio .ico { border-radius: 50%; border: .8px solid var(--border); background: transparent; color: var(--text); }
+
+/* ---------- visor ---------- */
+#app .franja { background: var(--surface); border-bottom: .8px solid var(--linea-suave); }
+#app .franja .qtab { border-radius: 999px; }
+#app .chip-asig { border-radius: 999px; background: color-mix(in srgb, var(--acento) 16%, var(--bg)); color: color-mix(in srgb, var(--acento) 70%, var(--text)); font-family: var(--f-mono); font-weight: 400; }
+
+@media (max-width: 640px) {
+  #app .stat { justify-content: center; gap: 5px; padding: 7px 8px; }
+  #app .stat .l { font-size: 11px; gap: 4px; }
+  #app .stat .v { font-size: 16px; }
+}
+
+/* ---------- créditos ---------- */
+.aviso + .creditos { margin-top: 8px; }
+.creditos a { color: inherit; text-underline-offset: 3px; }

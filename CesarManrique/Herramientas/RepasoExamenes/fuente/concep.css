@@ -1,0 +1,151 @@
+/* =====================================================================
+   ConcepDesign — tokens y componentes base de la marca CONCEP
+   Fuente: Manual de Identidad Visual CONCEP (references/manual-identidad-concep.pdf)
+   Uso: pega este bloque entero en el <style> de la pieza (los artifacts
+   no cargan CSS local) o enlázalo con <link> en un proyecto.
+   Fuentes: añade antes
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+   ===================================================================== */
+
+:root {
+  /* ---- Paleta oficial (estricta) ---- */
+  --c-azul: #0052FF;        /* inicio del degradado: tecnología, estructura */
+  --c-azul-2: #00D2FF;      /* secundario */
+  --c-morado: #7A22FF;      /* transición: creatividad, IA */
+  --c-morado-2: #8A2BE2;    /* secundario */
+  --c-rosa: #FF007A;        /* cierre y destello: energía */
+  --c-rosa-2: #FF2E93;      /* secundario */
+  --c-negro: #0B0B0C;       /* fondo oscuro, texto sobre claro */
+  --c-blanco: #FFFFFF;      /* texto sobre oscuro, fondo PDF */
+
+  /* ---- Degradado oficial ---- */
+  --c-gradiente: linear-gradient(135deg, #0052FF 0%, #7A22FF 50%, #FF007A 100%);
+  --c-gradiente-h: linear-gradient(90deg, #0052FF 0%, #7A22FF 50%, #FF007A 100%);
+
+  /* ---- Tipografía ---- */
+  --f-marca: "Comfortaa", "Poppins", system-ui, sans-serif;   /* SOLO el wordmark CONCEP, nunca párrafos */
+  --f-titulo: "Poppins", "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --t-xs: .75rem;  --t-sm: .875rem; --t-base: 1rem;  --t-lg: 1.125rem;
+  --t-xl: 1.375rem; --t-2xl: 1.75rem; --t-3xl: 2.25rem; --t-4xl: clamp(2.5rem, 5vw, 3.5rem);
+  --t-hero: clamp(3rem, 8vw, 5.5rem);
+
+  /* ---- Espacio (base 4) ---- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* ---- Radios: esquinas suavemente redondeadas ---- */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-full: 999px;
+
+  /* ---- Movimiento ---- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-1: 140ms; --dur-2: 240ms; --dur-3: 420ms;
+
+}
+
+/* ---- Tema CLARO (documentos, PDF) — por defecto, y también en .concep anidado dentro de oscuro ---- */
+:root, .concep {
+  --bg: #FFFFFF;
+  --surface: #F6F6F9;
+  --surface-2: #EEEEF3;
+  --border: #E4E4EB;
+  --border-strong: #CFCFD9;
+  --text: #0B0B0C;
+  --text-2: #4E4E5A;
+  --text-3: #7A7A87;
+  --accent-text: #0047E0;   /* enlaces/acento legible sobre blanco */
+  --th-bg: #0B0B0C;         /* cabecera de tabla */
+  --focus: #7A22FF;
+  --glass: rgba(255, 255, 255, .72);
+  --shadow: 0 1px 2px rgba(11,11,12,.06), 0 8px 24px rgba(11,11,12,.06);
+  --ok: #0E9F6E; --warn: #C27803; --error: #E0115F;
+  color-scheme: light;
+}
+
+/* ---- Tema OSCURO (apps, web) — preferente en interfaces ---- */
+.concep-dark, [data-concep="dark"] {
+  --bg: #0B0B0C;
+  --surface: #131316;
+  --surface-2: #1B1B20;
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --text: #F5F5F7;
+  --text-2: #A6A6B3;
+  --text-3: #6F6F7C;
+  --accent-text: #7DA2FF;   /* tinte claro del azul: legible sobre negro */
+  --th-bg: #1B1B20;
+  --focus: #A274FF;
+  --glass: rgba(19, 19, 22, .62);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 40px rgba(0,0,0,.45);
+  --ok: #34D399; --warn: #FBBF24; --error: #FF2E93;
+  color-scheme: dark;
+}
+
+/* =========================== Base =========================== */
+.concep, .concep-dark { background: var(--bg); color: var(--text); font-family: var(--f-texto); font-size: var(--t-base); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.concep h1, .concep h2, .concep h3, .concep-dark h1, .concep-dark h2, .concep-dark h3 { font-family: var(--f-titulo); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5em; text-wrap: balance; }
+:where(.concep, .concep-dark) a:where(:not(.c-btn, .c-lockup)) { color: var(--accent-text); text-underline-offset: 3px; }
+.c-lockup { color: var(--text); }
+/* Todo <svg><use href="#concep-simbolo"/></svg> debe llevar viewBox="0 0 200 200" para escalar bien. */
+.concep :focus-visible, .concep-dark :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* ========================= Marca ========================= */
+.c-wordmark { font-family: var(--f-marca); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.c-lockup { display: inline-flex; align-items: center; gap: .5em; text-decoration: none; }
+.c-lockup svg { width: 1.9em; height: 1.9em; }
+.c-lockup--vertical { flex-direction: column; gap: .35em; }
+.c-eyebrow { font: 600 var(--t-xs)/1 var(--f-titulo); letter-spacing: .18em; text-transform: uppercase; background: var(--c-gradiente-h); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c-grad-text { background: var(--c-gradiente-h); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c-accent-line { height: 3px; border: 0; border-radius: 3px; background: var(--c-gradiente-h); margin: 0; }
+
+/* ======================= Componentes ======================= */
+.c-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-5); border-radius: var(--r-md); border: 1px solid transparent; font: 600 var(--t-sm)/1 var(--f-titulo); letter-spacing: .01em; cursor: pointer; text-decoration: none; transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2); }
+.c-btn:active { transform: scale(.98); }
+.c-btn--primary { background: var(--c-gradiente); color: #fff; box-shadow: 0 6px 24px -8px rgba(122, 34, 255, .6); }
+.c-btn--primary:hover { box-shadow: 0 10px 32px -8px rgba(255, 0, 122, .55); }
+.c-btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.c-btn--secondary:hover { background: var(--surface-2); }
+.c-btn--ghost { background: transparent; color: var(--text-2); }
+.c-btn--ghost:hover { color: var(--text); background: var(--surface); }
+.c-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.c-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); }
+.c-card--glass { background: var(--glass); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.c-card--accent { position: relative; overflow: hidden; }
+.c-card--accent::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--c-gradiente-h); }
+
+.c-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-full); font: 500 var(--t-xs)/1 var(--f-texto); background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.c-badge--ai { color: #fff; background: var(--c-gradiente); border: 0; }
+.c-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
+.c-field { display: grid; gap: 6px; }
+.c-label { font: 500 var(--t-sm)/1.3 var(--f-texto); color: var(--text-2); }
+.c-input { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: 400 var(--t-base)/1 var(--f-texto); transition: border-color var(--dur-2), box-shadow var(--dur-2); }
+.c-input:focus { outline: none; border-color: var(--c-morado); box-shadow: 0 0 0 3px rgba(122, 34, 255, .25); }
+.c-hint { font-size: var(--t-xs); color: var(--text-3); }
+.c-hint--error { color: var(--error); }
+
+/* Tablas: cabecera oscura, filas aireadas (igual que el manual) */
+.c-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
+.c-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.c-table th { background: #0B0B0C; color: #fff; text-align: left; font: 600 var(--t-sm)/1.3 var(--f-titulo); padding: 12px 16px; }
+.c-table td { padding: 12px 16px; border-top: 1px solid var(--border); color: var(--text-2); vertical-align: top; }
+.c-table td:first-child { color: var(--text); font-weight: 600; }
+.c-table tr:nth-child(even) td { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.c-table th { background: var(--th-bg); }
+
+.c-code { font-family: var(--f-mono); font-size: .9em; background: #0B0B0C; color: #fff; padding: 2px 8px; border-radius: 6px; }
+
+/* Al imprimir, el texto con degradado (background-clip:text) deja un recuadro: pásalo a color sólido */
+@media print {
+  .c-eyebrow { background: none; color: var(--c-morado); }
+  .c-grad-text { background: none; color: var(--c-rosa); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concep *, .concep-dark * { transition: none !important; animation: none !important; }
+}
