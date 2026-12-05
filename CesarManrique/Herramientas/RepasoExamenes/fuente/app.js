@@ -271,7 +271,7 @@ function vistaInicio() {
     '<div class="hero-stats">' + SECCIONES.map(s => '<div class="stat"><div class="v">' + tot[s.id] + '</div><div class="l">' + s.ico + s.titulo + '</div></div>').join('') + '</div></section>' +
     '<section class="carrusel" aria-roledescription="carrusel" aria-labelledby="h-asigs">' +
       '<div class="carr-cab"><h2 id="h-asigs">Asignaturas <span class="pos" aria-live="polite"></span></h2>' +
-      '<div class="carr-flechas"><button class="btn icon-btn" type="button" data-auto></button><button class="btn icon-btn" type="button" data-mover="-1" aria-label="Asignatura anterior">' + IC.back + '</button>' +
+      '<div class="carr-flechas"><button class="btn icon-btn" type="button" data-mover="-1" aria-label="Asignatura anterior">' + IC.back + '</button>' +
       '<button class="btn icon-btn" type="button" data-mover="1" aria-label="Asignatura siguiente">' + IC.next + '</button></div></div>' +
       '<div class="escena" tabindex="0" aria-label="Asignaturas: usa las flechas para girar">' +
         '<div class="fondo" aria-hidden="true"></div><div class="aro">' + tarjetas + '</div>' + PALANCA + '</div>' +
@@ -292,7 +292,7 @@ function iniciarCarrusel() {
   const pos = app.querySelector('.carrusel .pos'), btnAuto = app.querySelector('[data-auto]');
   const mod = k => ((k % n) + n) % n;
   let rot = 0, actual = -1, arr = null, tragarClic = false;
-  let auto = !sinMovimiento(), pausa = false, timer = null, tirando = false;
+  let auto = false, pausa = false, timer = null, tirando = false;
 
   const fondo = escena.querySelector('.fondo'), ficha = app.querySelector('.ficha');
   const docs = ASIGNATURAS.map(documentos);
@@ -395,13 +395,15 @@ function iniciarCarrusel() {
     if (auto && !pausa && !document.hidden) timer = setTimeout(() => (performance.now() < animFin || tirando ? reprogramar() : girar(rot + 1)), 4000);
     escena.classList.toggle('girando', auto && !pausa);
   }
+  // Sin giro automático ni su botón (Andrew, 2026-12-05): el carrusel solo se mueve cuando lo mueves tú
   const pintarAuto = () => {
+    if (!btnAuto) return;
     btnAuto.innerHTML = auto ? IC.pause : IC.play;
     btnAuto.setAttribute('aria-label', 'Giro automático');
     btnAuto.title = auto ? 'Parar el giro automático' : 'Activar el giro automático';
     btnAuto.setAttribute('aria-pressed', String(auto));
   };
-  btnAuto.addEventListener('click', () => { auto = !auto; pintarAuto(); reprogramar(); });
+  if (btnAuto) btnAuto.addEventListener('click', () => { auto = !auto; pintarAuto(); reprogramar(); });
   const carr = app.querySelector('.carrusel');
   carr.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') { pausa = true; reprogramar(); } });
   carr.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') { pausa = false; reprogramar(); } });
